@@ -1076,13 +1076,13 @@ button:focus-visible {
     min-height: 250px;
     padding: 35px 28px;
 
-    border: 1px solid #D9E2E7;
+    border: 1px solid #D3DDE3;
     border-radius: 4px;
 
     background: linear-gradient(
         145deg,
-        #FFFFFF,
-        #EAF0F3
+        #F3F6F7,
+        #E5ECEF
     );
 
     transition:
