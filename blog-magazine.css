@@ -444,3 +444,119 @@ article.full-article.journal-layout > .journal-article {
     .journal-photo-card-breakdown figcaption,
     .journal-photo-card-equipment figcaption { min-height:0; }
 }
+
+
+/* 06 — POD & PAYMENT: paperwork-led editorial layout */
+.article-payment .journal-intro {
+    max-width:none; padding:82px 7% 68px; background:#EAF0F3;
+}
+.article-payment .journal-intro h1 { max-width:1120px; }
+.article-payment .journal-cover { width:90%; max-width:1480px; height:clamp(260px,34vw,430px); }
+.article-payment .article-introduction { max-width:1480px; margin:0 auto; padding:58px 7% 42px; }
+.article-payment .article-intro-layout { grid-template-columns:.9fr 1.1fr; gap:8%; }
+.article-payment article.full-article.journal-layout {
+    max-width:1480px !important; grid-template-columns:240px minmax(0,1fr) !important;
+    padding-top:25px; column-gap:clamp(40px,6vw,88px) !important;
+}
+.article-payment .journal-contents { background:#F0F3F4 !important; }
+.article-payment .journal-article { max-width:950px; }
+.article-payment .article-section { padding:0 0 34px; margin:0 0 34px; border-bottom:1px solid #D6E0E5; }
+.article-payment .article-section:nth-child(even) { padding-left:28px; border-left:3px solid #A9BBC7; }
+.article-payment .article-section h2 { font-size:clamp(25px,2.7vw,34px); }
+.article-payment .article-conclusion { padding:34px; background:#142D43; color:#fff; }
+.article-payment .article-conclusion h2,
+.article-payment .article-conclusion p,
+.article-payment .article-conclusion .section-number { color:#fff; }
+
+/* 07 — BREAKDOWN: high-contrast incident response sequence */
+.article-breakdown .journal-intro {
+    max-width:none; padding:88px 7% 72px; background:#142D43;
+}
+.article-breakdown .journal-intro h1,
+.article-breakdown .journal-deck,
+.article-breakdown .journal-byline { color:#fff; }
+.article-breakdown .journal-kicker { color:#B8CAD7; }
+.article-breakdown .journal-cover { width:100%; max-width:none; height:clamp(280px,38vw,470px); }
+.article-breakdown .article-introduction { max-width:1480px; margin:0 auto; padding:62px 7% 45px; }
+.article-breakdown .article-intro-layout { grid-template-columns:1fr 1fr; gap:7%; }
+.article-breakdown article.full-article.journal-layout {
+    display:block !important; max-width:1480px !important; padding:20px 7% 100px !important;
+}
+.article-breakdown .journal-contents {
+    position:static !important; margin-bottom:36px; padding:22px 0 !important;
+    background:transparent !important; border-top:2px solid #142D43 !important;
+}
+.article-breakdown .journal-contents > nav {
+    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 20px;
+}
+.article-breakdown .journal-contents > nav a {
+    padding:10px 12px !important; margin:0 !important; background:#EEF2F4;
+    border:0 !important; border-left:2px solid #607991 !important;
+}
+.article-breakdown .journal-article { max-width:1120px; margin:0 auto; }
+.article-breakdown .article-section {
+    display:grid; grid-template-columns:170px minmax(0,1fr); column-gap:34px;
+    padding:28px 0 35px; margin:0; border-top:1px solid #D7E0E5;
+}
+.article-breakdown .article-section .section-number { grid-column:1; grid-row:1 / span 4; padding-top:8px; }
+.article-breakdown .article-section h2,
+.article-breakdown .article-section p,
+.article-breakdown .article-section .journal-note { grid-column:2; }
+.article-breakdown .article-section h2 { margin-top:0; font-size:27px; }
+.article-breakdown .article-conclusion { padding:36px; background:#EAF0F3; border-left:4px solid #607991; }
+
+/* 08 — DRY VAN VS REEFER: side-by-side equipment comparison */
+.article-equipment .journal-intro {
+    max-width:none; padding:80px 7% 65px; background:#EEF2F4;
+}
+.article-equipment .journal-intro h1 { max-width:1180px; }
+.article-equipment .journal-cover { width:90%; max-width:1480px; height:clamp(260px,34vw,420px); }
+.article-equipment .article-introduction { max-width:1480px; margin:0 auto; padding:58px 7% 42px; }
+.article-equipment .article-intro-layout { grid-template-columns:.85fr 1.15fr; gap:8%; }
+.article-equipment article.full-article.journal-layout {
+    display:block !important; max-width:1480px !important; padding:20px 7% 100px !important;
+}
+.article-equipment .journal-contents {
+    position:static !important; padding:22px 0 25px !important; margin-bottom:34px;
+    background:transparent !important; border-top:2px solid #142D43 !important;
+}
+.article-equipment .journal-contents > nav {
+    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 18px;
+}
+.article-equipment .journal-contents > nav a {
+    margin:0 !important; padding:10px 12px !important; background:#E8EEF1;
+    border:0 !important; border-bottom:1px solid #C8D5DD !important;
+}
+.article-equipment .journal-article {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 42px;
+}
+.article-equipment .article-section { padding:27px 0 32px; border-top:1px solid #D4DEE4; }
+.article-equipment .article-section:nth-child(1),
+.article-equipment .article-section:nth-child(2) { border-top:4px solid #607991; }
+.article-equipment .article-section h2 { font-size:26px; }
+.article-equipment .article-conclusion,
+.article-equipment .journal-article > section:last-child { grid-column:1/-1; }
+.article-equipment .article-conclusion { padding:36px; background:#142D43; color:#fff; }
+.article-equipment .article-conclusion h2,
+.article-equipment .article-conclusion p,
+.article-equipment .article-conclusion .section-number { color:#fff; }
+
+@media(max-width:900px) {
+    .article-payment .article-intro-layout,
+    .article-breakdown .article-intro-layout,
+    .article-equipment .article-intro-layout { grid-template-columns:1fr; gap:22px; }
+    .article-breakdown .journal-contents > nav,
+    .article-equipment .journal-contents > nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .article-breakdown .article-section { grid-template-columns:130px minmax(0,1fr); gap:22px; }
+}
+@media(max-width:650px) {
+    .article-payment .article-section:nth-child(even) { padding-left:16px; }
+    .article-breakdown .journal-contents > nav,
+    .article-equipment .journal-contents > nav { grid-template-columns:1fr 1fr; }
+    .article-breakdown .article-section { display:block; }
+    .article-breakdown .article-section .section-number { display:block; margin-bottom:12px; }
+    .article-equipment .journal-article { grid-template-columns:1fr; }
+    .article-equipment .article-conclusion { grid-column:auto; }
+    .article-breakdown .article-conclusion,
+    .article-equipment .article-conclusion { padding:25px; }
+}
