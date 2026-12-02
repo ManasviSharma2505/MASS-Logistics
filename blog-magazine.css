@@ -560,3 +560,55 @@ article.full-article.journal-layout > .journal-article {
     .article-breakdown .article-conclusion,
     .article-equipment .article-conclusion { padding:25px; }
 }
+
+
+/* 08 — DRY VAN VS REEFER: use the full editorial canvas on wide screens */
+.article-equipment article.full-article.journal-layout {
+    display: block !important;
+    width: 90% !important;
+    max-width: 1600px !important;
+    margin: 0 auto !important;
+    padding: 20px 0 100px !important;
+    box-sizing: border-box !important;
+}
+.article-equipment .journal-contents {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+.article-equipment .journal-article {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0 clamp(34px, 4vw, 64px) !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+.article-equipment .article-section {
+    min-width: 0;
+}
+.article-equipment .article-conclusion,
+.article-equipment .journal-article > section:last-child {
+    grid-column: 1 / -1;
+}
+@media (max-width: 900px) {
+    .article-equipment article.full-article.journal-layout {
+        width: 90% !important;
+        padding: 18px 0 80px !important;
+    }
+    .article-equipment .journal-article {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+    .article-equipment .article-conclusion,
+    .article-equipment .journal-article > section:last-child {
+        grid-column: auto;
+    }
+}
+@media (max-width: 560px) {
+    .article-equipment article.full-article.journal-layout {
+        width: 88% !important;
+        padding-bottom: 60px !important;
+    }
+}
