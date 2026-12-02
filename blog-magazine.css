@@ -662,3 +662,51 @@ body article.full-article.journal-layout > aside.journal-contents {
     top: auto !important;
     align-self: start !important;
 }
+
+
+/* SHARED EDITORIAL WIDTH SYSTEM — consistent page canvas, individual article designs retained. */
+body article.full-article.journal-layout {
+    width: 92% !important;
+    max-width: 1600px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+body article.full-article.journal-layout > .journal-article {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+body .article-introduction {
+    width: 92% !important;
+    max-width: 1600px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+body .journal-cover {
+    width: 92% !important;
+    max-width: 1600px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}
+@media (max-width: 900px) {
+    body article.full-article.journal-layout,
+    body .article-introduction,
+    body .journal-cover {
+        width: 92% !important;
+    }
+}
+@media (max-width: 560px) {
+    body article.full-article.journal-layout,
+    body .article-introduction,
+    body .journal-cover {
+        width: 90% !important;
+    }
+}
