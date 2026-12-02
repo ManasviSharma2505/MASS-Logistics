@@ -430,3 +430,17 @@ article.full-article.journal-layout > .journal-article {
     .article-checklist .article-section,
     .article-delivery .article-section { padding:23px; }
 }
+
+
+/* New carrier guides — varied image crops and consistent readable cards. */
+.journal-photo-card-payment .journal-photo-card-image img { object-position:center 42%; }
+.journal-photo-card-breakdown .journal-photo-card-image img { object-position:center 54%; }
+.journal-photo-card-equipment .journal-photo-card-image img { object-position:center 48%; }
+.journal-photo-card-payment figcaption,
+.journal-photo-card-breakdown figcaption,
+.journal-photo-card-equipment figcaption { min-height:190px; }
+@media(max-width:800px) {
+    .journal-photo-card-payment figcaption,
+    .journal-photo-card-breakdown figcaption,
+    .journal-photo-card-equipment figcaption { min-height:0; }
+}
