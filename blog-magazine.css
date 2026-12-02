@@ -70,7 +70,7 @@
 
 
 /* Editorial photo story grid on the journal landing page */
-.journal-photo-story { max-width:1180px; margin:0 auto; padding:8px 7% 100px; }
+.journal-photo-story { width:90%; max-width:1480px; box-sizing:border-box; margin:0 auto; padding:8px 0 100px; }
 .journal-photo-story-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; padding-bottom:22px; border-bottom:1px solid #D8E0E5; }
 .journal-photo-story-heading span { color:#607991; font-size:9px; font-weight:700; letter-spacing:2px; }
 .journal-photo-story-heading h2 { margin:10px 0 0; color:#142D43; font-family:'Manrope',sans-serif; font-size:clamp(26px,3vw,38px); font-weight:600; }
