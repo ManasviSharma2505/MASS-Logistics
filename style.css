@@ -3511,8 +3511,16 @@ button:focus-visible {
 ======================================== */
 
 .featured-article {
-    padding: 100px 10%;
+    padding: 90px 0;
     background: #FFFFFF;
+}
+
+.featured-article > .featured-label,
+.featured-article > .featured-layout {
+    width: calc(100% - 12%);
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* Section label */
