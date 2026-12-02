@@ -654,3 +654,11 @@ body.article-equipment article.full-article.journal-layout > aside.journal-conte
     top: auto !important;
     align-self: start !important;
 }
+
+
+/* GLOBAL BLOG BEHAVIOUR: contents panels scroll naturally on every article. */
+body article.full-article.journal-layout > aside.journal-contents {
+    position: static !important;
+    top: auto !important;
+    align-self: start !important;
+}
