@@ -3517,8 +3517,8 @@ button:focus-visible {
 
 .featured-article > .featured-label,
 .featured-article > .featured-layout {
-    width: calc(100% - 12%);
-    max-width: 1180px;
+    width: 90%;
+    max-width: 1480px;
     margin-left: auto;
     margin-right: auto;
 }
