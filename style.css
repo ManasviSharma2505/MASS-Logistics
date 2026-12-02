@@ -4203,3 +4203,21 @@ button:focus-visible {
         padding: 35px 25px;
     }
 }
+
+
+/* HOMEPAGE LINK TO THE DEDICATED SERVICES PAGE */
+.homepage-services-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 30px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #9BAFBD;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    transition: color .25s ease, gap .25s ease;
+}
+.homepage-services-link span { transition: transform .25s ease; }
+.homepage-services-link:hover { color: var(--blue); }
+.homepage-services-link:hover span { transform: translate(3px,-3px); }
