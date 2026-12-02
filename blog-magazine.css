@@ -645,3 +645,12 @@ body.article-equipment article.full-article.journal-layout > .journal-article > 
         grid-column: auto !important;
     }
 }
+
+
+/* Equipment guide: keep the contents panel in normal document flow.
+   Override the shared sticky TOC rule with matching specificity. */
+body.article-equipment article.full-article.journal-layout > aside.journal-contents {
+    position: static !important;
+    top: auto !important;
+    align-self: start !important;
+}
