@@ -612,3 +612,36 @@ article.full-article.journal-layout > .journal-article {
         padding-bottom: 60px !important;
     }
 }
+
+
+/* Override the legacy 790px reading-column cap on the equipment comparison.
+   The previous width rule was losing to a more-specific !important rule. */
+body.article-equipment article.full-article.journal-layout > .journal-article {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    gap: 0 clamp(34px, 4vw, 64px) !important;
+    box-sizing: border-box !important;
+}
+body.article-equipment article.full-article.journal-layout > .journal-article > .article-section {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+}
+body.article-equipment article.full-article.journal-layout > .journal-article > .article-conclusion,
+body.article-equipment article.full-article.journal-layout > .journal-article > section:last-child {
+    grid-column: 1 / -1 !important;
+}
+@media (max-width: 900px) {
+    body.article-equipment article.full-article.journal-layout > .journal-article {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+    body.article-equipment article.full-article.journal-layout > .journal-article > .article-conclusion,
+    body.article-equipment article.full-article.journal-layout > .journal-article > section:last-child {
+        grid-column: auto !important;
+    }
+}
