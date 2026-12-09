@@ -186,3 +186,147 @@
     .service-flow-steps > div { min-height: 0; }
     .service-flow-steps span { margin-bottom: 16px; }
 }
+
+
+/* PROPOSED FLEET PRICING — styles moved unchanged from About */
+.about-pricing {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(76px, 9vw, 132px) max(6%, calc((100% - 1240px) / 2));
+    background: #f2f5f5;
+    color: #142d43;
+}
+.about-pricing-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(230px, .78fr) minmax(0, 1.22fr);
+    gap: clamp(38px, 7vw, 100px);
+    align-items: start;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+.about-pricing-intro { padding-top: 12px; }
+.about-pricing-eyebrow,
+.about-pricing-table-heading,
+.about-pricing-table thead th {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.about-pricing-eyebrow { color: #607991; }
+.about-pricing-intro h2 {
+    margin: 22px 0 20px;
+    font-family: Manrope, "DM Sans", sans-serif;
+    font-size: clamp(34px, 4.2vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+}
+.about-pricing-intro h2 span { color: #607991; }
+.about-pricing-intro p {
+    max-width: 360px;
+    margin: 0;
+    color: #536575;
+    font-size: 15px;
+    line-height: 1.85;
+}
+.about-pricing-table-wrap {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border: 1px solid rgba(20,45,67,.12);
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 22px 65px rgba(20,45,67,.07);
+}
+.about-pricing-table-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 26px;
+    background: #142d43;
+    color: #fff;
+    font-size: 10px;
+}
+.about-pricing-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+}
+.about-pricing-table thead th {
+    width: 50%;
+    padding: 17px 26px;
+    background: #e9edef;
+    color: #607991;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+}
+.about-pricing-table tbody tr {
+    border-bottom: 1px solid #e9edef;
+    transition: background .2s ease;
+}
+.about-pricing-table tbody tr:last-child { border-bottom: 0; }
+.about-pricing-table tbody tr:hover { background: #f7f9f9; }
+.about-pricing-table td {
+    width: 50%;
+    padding: 19px 26px;
+    vertical-align: middle;
+    color: #142d43;
+    font-size: 15px;
+    font-weight: 600;
+}
+.about-pricing-table td + td { white-space: nowrap; }
+.about-pricing-table td strong {
+    display: inline-block;
+    min-width: 66px;
+    color: #142d43;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+}
+.about-pricing-table td span {
+    color: #71808c;
+    font-size: 12px;
+    font-weight: 400;
+}
+.about-pricing-note {
+    margin: 0;
+    padding: 18px 26px 21px;
+    border-top: 1px solid #e9edef;
+    color: #78858e;
+    font-size: 11px;
+    line-height: 1.7;
+}
+.about-pricing-mark {
+    position: absolute;
+    right: -18px;
+    bottom: -70px;
+    color: rgba(20,45,67,.025);
+    font-family: Manrope, sans-serif;
+    font-size: clamp(130px, 23vw, 310px);
+    font-weight: 800;
+    letter-spacing: -.1em;
+    line-height: 1;
+    pointer-events: none;
+}
+@media (max-width: 850px) {
+    .about-pricing-inner { grid-template-columns: 1fr; gap: 32px; }
+    .about-pricing-intro p { max-width: 560px; }
+}
+@media (max-width: 560px) {
+    .about-pricing { padding: 72px 5%; }
+    .about-pricing-table-heading { padding: 17px 16px; }
+    .about-pricing-table thead th { padding: 14px 16px; }
+    .about-pricing-table thead th { padding: 14px 12px; font-size: 9px; letter-spacing: .1em; }
+    .about-pricing-table td { padding: 16px 12px; font-size: 13px; }
+    .about-pricing-table td strong { min-width: 56px; font-size: 16px; }
+    .about-pricing-table td span { font-size: 10px; }
+    .about-pricing-note { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .about-pricing-table tbody tr { transition: none; }
+}
