@@ -149,3 +149,87 @@
 .about-pricing-mark {
     display: none !important;
 }
+
+
+/* MASS Dispatch brand accent — logo red used sparingly across About */
+:root {
+    --mass-red: #ed1c24;
+}
+
+/* Hero and section headings */
+.about-hero-content h1 .highlight-word,
+.who-left h2 span,
+.approach-heading h2 span {
+    color: var(--mass-red);
+}
+.about-accent,
+.who-accent,
+.who-label span,
+.principle-line {
+    background: var(--mass-red);
+}
+.about-eyebrow,
+.who-label,
+.who-small-label,
+.approach-heading > span,
+.about-pricing-eyebrow {
+    color: var(--mass-red);
+}
+.about-hero-btn:hover,
+.about-hero-btn:hover span,
+.principle-card:hover .principle-arrow,
+.approach-step:hover h3 {
+    color: var(--mass-red);
+}
+.about-hero-btn::after {
+    background: var(--mass-red);
+}
+
+/* Subtle red edge to make the introduction panel feel branded */
+.who-right {
+    border-left-color: var(--mass-red);
+}
+.principle-card:hover .principle-line {
+    background: var(--mass-red);
+}
+
+/* Mission / vision: retain navy depth, add a restrained red signal */
+.mv-heading > span,
+.mv-number,
+.mv-arrow {
+    color: #ff5a60;
+}
+.mv-card {
+    border-top: 2px solid rgba(237, 28, 36, .72);
+}
+.mv-card:hover {
+    border-color: rgba(255, 90, 96, .75);
+}
+
+/* Approach timeline accents */
+.approach-timeline::before {
+    background: linear-gradient(90deg, var(--mass-red), #c9d4dc 75%);
+}
+.step-dot {
+    background: var(--mass-red);
+    border-color: var(--mass-red);
+}
+.approach-step:hover .step-dot {
+    background: var(--mass-red);
+}
+
+/* Pricing and final contact action */
+.about-pricing-table-heading {
+    border-bottom: 3px solid var(--mass-red);
+}
+.about-cta .cta-content > span {
+    color: #ff5a60;
+}
+.about-cta-btn {
+    background: var(--mass-red);
+    color: #fff;
+}
+.about-cta-btn:hover {
+    background: #c9141b;
+    color: #fff;
+}
