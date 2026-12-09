@@ -151,12 +151,12 @@
 }
 
 
-/* OUR DIRECTION — soft tints drawn from the MASS Dispatch logo */
+/* OUR DIRECTION — an almost-white background wash from the logo colours */
 .mission-vision {
     position: relative;
     overflow: hidden;
     padding: clamp(72px, 8vw, 112px) max(6%, calc((100% - 1320px) / 2));
-    background: #edf3f8;
+    background: linear-gradient(112deg, #f7f9fc 0%, #fbfcfd 58%, #fffafa 100%);
     color: #142d43;
 }
 .direction-shell {
@@ -186,7 +186,7 @@
     display: inline-block;
     width: 28px;
     height: 1px;
-    background: #ed8c91;
+    background: rgba(237, 0, 8, .22);
 }
 .direction-intro h2 {
     margin: 28px 0 0;
@@ -198,7 +198,7 @@
 }
 .direction-intro h2 em,
 .direction-panel h3 em {
-    color: #df747b;
+    color: #71869a;
     font-style: normal;
     font-weight: 400;
 }
@@ -214,11 +214,11 @@
     padding: clamp(24px, 3vw, 36px);
     border: 1px solid rgba(20,45,67,.07);
     border-radius: 3px;
-    background: #f9fbfd;
+    background: rgba(255,255,255,.88);
     display: flex;
     flex-direction: column;
 }
-.direction-vision { background: #fff0f0; }
+.direction-vision { background: rgba(255,255,255,.94); }
 .direction-panel-top {
     display: flex;
     align-items: center;
