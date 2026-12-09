@@ -156,7 +156,10 @@
     position: relative;
     overflow: hidden;
     padding: clamp(72px, 8vw, 112px) max(6%, calc((100% - 1320px) / 2));
-    background: linear-gradient(112deg, #f7f9fc 0%, #fbfcfd 58%, #fffafa 100%);
+    background:
+        radial-gradient(ellipse at 16% 52%, rgba(20, 45, 67, .035) 0%, rgba(20, 45, 67, 0) 43%),
+        radial-gradient(ellipse at 88% 48%, rgba(237, 0, 8, .022) 0%, rgba(237, 0, 8, 0) 42%),
+        #ffffff;
     color: #142d43;
 }
 .direction-shell {
@@ -252,17 +255,7 @@
     font-size: 13px;
     line-height: 1.75;
 }
-.direction-panel-mark {
-    position: absolute;
-    right: 10px;
-    bottom: -66px;
-    color: rgba(20,45,67,.025);
-    font-family: Manrope, sans-serif;
-    font-size: 190px;
-    font-weight: 700;
-    line-height: 1;
-    pointer-events: none;
-}
+.direction-panel-mark { display: none; }
 @media (max-width: 900px) {
     .direction-shell { grid-template-columns: 1fr; row-gap: 30px; }
     .direction-intro { max-width: 620px; }
