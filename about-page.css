@@ -151,12 +151,12 @@
 }
 
 
-/* OUR DIRECTION — warm editorial feature */
+/* OUR DIRECTION — aligned with the MASS Dispatch palette */
 .mission-vision {
     position: relative;
     overflow: hidden;
     padding: clamp(76px, 9vw, 126px) max(6%, calc((100% - 1320px) / 2));
-    background: #f5f0e8;
+    background: #f7f8f7;
     color: #142d43;
 }
 .direction-shell {
@@ -229,11 +229,11 @@
     overflow: hidden;
     padding: clamp(24px, 3vw, 38px);
     border: 1px solid rgba(20,45,67,.09);
-    background: #fffdfa;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
 }
-.direction-vision { background: #eee9e0; }
+.direction-vision { background: #e9edef; }
 .direction-panel-top {
     display: flex;
     align-items: center;
