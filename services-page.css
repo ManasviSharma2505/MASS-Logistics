@@ -330,3 +330,27 @@
 @media (prefers-reduced-motion: reduce) {
     .about-pricing-table tbody tr { transition: none; }
 }
+
+/* Minimal closing strip for the Services page */
+.services-minimal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 8%;
+    background: #0F2538;
+    color: #C7D3DC;
+    font-size: 12px;
+}
+.services-minimal-footer p { margin: 0; }
+.services-minimal-footer a {
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+.services-minimal-footer a:hover { color: #AFC2D1; }
+@media (max-width: 600px) {
+    .services-minimal-footer { padding: 20px 6%; }
+}
