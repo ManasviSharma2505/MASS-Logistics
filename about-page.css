@@ -73,11 +73,20 @@
 .about-pricing-table tbody tr { border-bottom: 1px solid #e9edef; transition: background .2s ease; }
 .about-pricing-table tbody tr:last-child { border-bottom: 0; }
 .about-pricing-table tbody tr:hover { background: #f7f9f9; }
-.about-pricing-table td { width: 50%; padding: 17px 26px; vertical-align: middle; }
-.pricing-range { display: inline-block; min-width: 88px; font-size: 18px; font-weight: 700; letter-spacing: -.04em; color: #142d43; font-variant-numeric: tabular-nums; }
-.pricing-unit { color: #84919a; font-size: 12px; }
-.about-pricing-table td strong { display: inline-block; min-width: 72px; color: #142d43; font-size: 21px; letter-spacing: -.04em; }
-.pricing-detail { color: #71808c; font-size: 12px; }
+.about-pricing-table { table-layout: fixed; }
+.about-pricing-table th:first-child,
+.about-pricing-table td:first-child { width: 44%; }
+.about-pricing-table th:last-child,
+.about-pricing-table td:last-child { width: 56%; }
+.about-pricing-table td { padding: 17px 26px; vertical-align: middle; }
+.about-pricing-table td:first-child,
+.about-pricing-table td:last-child { display: grid; align-items: baseline; column-gap: 12px; }
+.about-pricing-table td:first-child { grid-template-columns: 98px minmax(0, 1fr); }
+.about-pricing-table td:last-child { grid-template-columns: 78px minmax(0, 1fr); }
+.pricing-range { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.04em; color: #142d43; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pricing-unit { color: #84919a; font-size: 12px; white-space: nowrap; }
+.about-pricing-table td strong { display: block; min-width: 0; color: #142d43; font-size: 21px; letter-spacing: -.04em; white-space: nowrap; }
+.pricing-detail { color: #71808c; font-size: 12px; white-space: nowrap; }
 .about-pricing-note {
     margin: 0;
     padding: 18px 26px 21px;
@@ -106,10 +115,16 @@
     .about-pricing { padding: 72px 5%; }
     .about-pricing-table-heading { padding: 17px 16px; }
     .about-pricing-table thead th { padding: 14px 16px; }
-    .about-pricing-table td { padding: 15px 16px; }
-    .pricing-range { min-width: 68px; font-size: 16px; }
-    .pricing-unit, .pricing-detail { font-size: 10px; }
-    .about-pricing-table td strong { min-width: 60px; font-size: 18px; }
+    .about-pricing-table th:first-child,
+    .about-pricing-table td:first-child { width: 43%; }
+    .about-pricing-table th:last-child,
+    .about-pricing-table td:last-child { width: 57%; }
+    .about-pricing-table td { padding: 15px 12px; }
+    .about-pricing-table td:first-child { grid-template-columns: 64px minmax(0, 1fr); column-gap: 6px; }
+    .about-pricing-table td:last-child { grid-template-columns: 58px minmax(0, 1fr); column-gap: 6px; }
+    .pricing-range { font-size: 15px; }
+    .pricing-unit, .pricing-detail { font-size: 9px; }
+    .about-pricing-table td strong { font-size: 17px; }
     .about-pricing-note { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
