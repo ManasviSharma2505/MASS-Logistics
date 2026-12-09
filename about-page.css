@@ -157,8 +157,7 @@
     overflow: hidden;
     padding: clamp(72px, 8vw, 112px) max(6%, calc((100% - 1320px) / 2));
     background:
-        radial-gradient(ellipse at 16% 52%, rgba(20, 45, 67, .035) 0%, rgba(20, 45, 67, 0) 43%),
-        radial-gradient(ellipse at 88% 48%, rgba(237, 0, 8, .022) 0%, rgba(237, 0, 8, 0) 42%),
+        radial-gradient(ellipse at 52% 48%, rgba(237, 0, 8, .025) 0%, rgba(237, 0, 8, .012) 34%, rgba(237, 0, 8, 0) 72%),
         #ffffff;
     color: #142d43;
 }
