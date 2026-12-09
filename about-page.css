@@ -140,3 +140,12 @@
 @media (prefers-reduced-motion: reduce) {
     .about-pricing-table tbody tr { transition: none; }
 }
+
+
+/* Keep the About page backgrounds clean: no repeated MASS watermarks. */
+.about-watermark,
+.mv-watermark,
+.cta-watermark,
+.about-pricing-mark {
+    display: none !important;
+}
