@@ -151,132 +151,57 @@
 }
 
 
-/* OUR DIRECTION — balanced, top-aligned editorial layout */
+/* OUR DIRECTION — consistent spacing and aligned card copy */
 .mission-vision {
     position: relative;
     overflow: hidden;
     padding: clamp(76px, 8vw, 112px) max(6%, calc((100% - 1320px) / 2));
-    background:
-        radial-gradient(ellipse at 52% 50%, rgba(237, 0, 8, .065) 0%, rgba(237, 0, 8, .032) 38%, rgba(237, 0, 8, 0) 76%),
-        #ffffff;
+    background: radial-gradient(ellipse at 52% 50%, rgba(237,0,8,.065) 0%, rgba(237,0,8,.032) 38%, rgba(237,0,8,0) 76%), #fff;
     color: #142d43;
 }
 .direction-shell {
-    width: 100%;
-    max-width: 1320px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(280px, .78fr) minmax(0, 1.42fr);
-    column-gap: clamp(42px, 5.2vw, 76px);
-    align-items: stretch;
+    width: 100%; max-width: 1320px; margin: 0 auto;
+    display: grid; grid-template-columns: minmax(280px,.78fr) minmax(0,1.42fr);
+    column-gap: clamp(42px,5.2vw,76px); align-items: stretch;
 }
-.direction-intro {
-    max-width: 420px;
-    align-self: center;
-}
-.direction-kicker,
-.direction-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .17em;
-    text-transform: uppercase;
-}
-.direction-kicker {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #607991;
-}
-.direction-kicker i {
-    display: inline-block;
-    width: 28px;
-    height: 1px;
-    background: rgba(237, 0, 8, .22);
-}
-.direction-intro h2 {
-    margin: 24px 0 0;
-    font-family: Manrope, "DM Sans", sans-serif;
-    font-size: clamp(36px, 3.25vw, 48px);
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -.055em;
-}
-.direction-intro h2 em,
-.direction-panel h3 em {
-    color: #71869a;
-    font-style: normal;
-    font-weight: 400;
-}
-.direction-intro > p {
-    max-width: 390px;
-    margin: 24px 0 0;
-    color: #536575;
-    font-size: 14px;
-    line-height: 1.8;
-}
-.direction-panels {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    align-items: stretch;
-}
+.direction-intro { max-width: 420px; align-self: center; }
+.direction-kicker,.direction-label { font-size:10px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
+.direction-kicker { display:flex; align-items:center; gap:12px; color:#607991; }
+.direction-kicker i { display:inline-block; width:28px; height:1px; background:rgba(237,0,8,.22); }
+.direction-intro h2 { margin:24px 0 0; font-family:Manrope,"DM Sans",sans-serif; font-size:clamp(36px,3.25vw,48px); font-weight:500; line-height:1.12; letter-spacing:-.055em; }
+.direction-intro h2 em,.direction-panel h3 em { color:#71869a; font-style:normal; font-weight:400; }
+.direction-intro > p { max-width:390px; margin:24px 0 0; color:#536575; font-size:14px; line-height:1.8; }
+.direction-panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:stretch; }
 .direction-panel {
-    position: relative;
-    min-width: 0;
-    min-height: 430px;
-    overflow: hidden;
-    padding: clamp(28px, 2.7vw, 40px);
-    border: 1px solid rgba(20,45,67,.08);
-    border-radius: 4px;
-    background: rgba(255,255,255,.9);
-    display: block;
+    position:relative; min-width:0; min-height:430px; overflow:hidden;
+    padding:clamp(28px,2.7vw,40px); border:1px solid rgba(20,45,67,.08);
+    border-radius:4px; background:rgba(255,255,255,.9);
 }
-.direction-vision { background: rgba(255,255,255,.94); }
-.direction-panel-top {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    min-height: 14px;
-}
-.direction-label { color: #607991; font-size: 9px; }
+.direction-vision { background:rgba(255,255,255,.94); }
+.direction-panel-top { display:flex; align-items:center; justify-content:flex-start; min-height:14px; }
+.direction-label { color:#607991; font-size:9px; }
 .direction-panel h3 {
-    position: relative;
-    z-index: 1;
-    margin: 54px 0 22px;
-    font-family: Manrope, "DM Sans", sans-serif;
-    font-size: clamp(27px, 2.05vw, 31px);
-    font-weight: 500;
-    line-height: 1.16;
-    letter-spacing: -.05em;
+    position:relative; z-index:1; min-height:108px; margin:28px 0 18px;
+    font-family:Manrope,"DM Sans",sans-serif; font-size:clamp(26px,1.95vw,30px);
+    font-weight:500; line-height:1.15; letter-spacing:-.045em;
 }
-.direction-panel p {
-    position: relative;
-    z-index: 1;
-    max-width: 370px;
-    margin: 0;
-    color: #536575;
-    font-size: 13px;
-    line-height: 1.8;
+.direction-panel p { position:relative; z-index:1; max-width:370px; margin:0; color:#536575; font-size:13px; line-height:1.72; }
+.direction-panel-mark { display:none; }
+@media (max-width:1050px) {
+    .direction-shell { grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr); column-gap:34px; }
+    .direction-panel { padding:28px; }
+    .direction-panel h3 { min-height:108px; margin:28px 0 18px; font-size:26px; }
 }
-.direction-panel-mark { display: none; }
-@media (max-width: 1050px) {
-    .direction-shell {
-        grid-template-columns: minmax(240px, .72fr) minmax(0, 1.28fr);
-        column-gap: 34px;
-    }
-    .direction-panel { padding: 28px; }
-    .direction-panel h3 { margin-top: 42px; font-size: 27px; }
+@media (max-width:900px) {
+    .direction-shell { grid-template-columns:1fr; row-gap:34px; }
+    .direction-intro { max-width:650px; }
+    .direction-intro > p { max-width:600px; }
+    .direction-panel { min-height:390px; }
 }
-@media (max-width: 900px) {
-    .direction-shell { grid-template-columns: 1fr; row-gap: 34px; }
-    .direction-intro { max-width: 650px; }
-    .direction-intro > p { max-width: 600px; }
-    .direction-panel { min-height: 390px; }
-}
-@media (max-width: 600px) {
-    .mission-vision { padding: 68px 5%; }
-    .direction-panels { grid-template-columns: 1fr; }
-    .direction-panel { min-height: 0; padding: 28px; }
-    .direction-panel h3 { margin: 38px 0 18px; font-size: 29px; }
-    .direction-panel p { max-width: none; }
+@media (max-width:600px) {
+    .mission-vision { padding:68px 5%; }
+    .direction-panels { grid-template-columns:1fr; }
+    .direction-panel { min-height:0; padding:28px; }
+    .direction-panel h3 { min-height:0; margin:28px 0 18px; font-size:29px; }
+    .direction-panel p { max-width:none; }
 }
