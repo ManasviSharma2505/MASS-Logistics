@@ -918,3 +918,114 @@
     .who-highlights { flex-wrap: wrap; gap: 13px 20px; }
     .who-highlight { font-size: 12px; }
 }
+
+
+/* WHAT WE DO — remove the decorative card arrows */
+.principle-arrow {
+    display: none !important;
+}
+
+/* HOW WE THINK — refine the four-step timeline without changing its copy */
+.our-approach {
+    padding: clamp(82px, 8vw, 112px) max(7%, calc((100% - 1240px) / 2));
+    background: #F7F8F7;
+}
+.approach-heading {
+    max-width: 720px;
+    margin-bottom: clamp(48px, 5.5vw, 70px);
+}
+.approach-heading > span {
+    color: #607991;
+    letter-spacing: .18em;
+}
+.approach-heading h2 {
+    font-size: clamp(36px, 4.1vw, 52px);
+    line-height: 1.13;
+    letter-spacing: -.045em;
+}
+.approach-heading h2 span {
+    color: #71869a;
+    font-weight: 450;
+}
+.approach-heading p {
+    max-width: 620px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #536575;
+}
+.approach-timeline {
+    gap: clamp(18px, 2.6vw, 34px);
+}
+.approach-timeline::before {
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    background: linear-gradient(90deg, rgba(96,121,145,.38), rgba(166,91,91,.28));
+}
+.approach-step {
+    padding: 0 12px 18px 0;
+}
+.step-top {
+    width: 100%;
+    justify-content: flex-start;
+    margin-bottom: 27px;
+}
+.step-number {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    width: 49px;
+    height: 49px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(96,121,145,.28);
+    border-radius: 50%;
+    background: #F7F8F7;
+    color: #607991;
+    font-size: 13px;
+    transition: border-color .25s ease, background .25s ease, color .25s ease, transform .25s ease;
+}
+.step-dot {
+    display: none;
+}
+.approach-step h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    letter-spacing: -.025em;
+}
+.approach-step p {
+    max-width: 245px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #5b6b78;
+}
+.approach-step:hover .step-number {
+    border-color: rgba(166,91,91,.48);
+    background: #fff;
+    color: #A65B5B;
+    transform: translateY(-2px);
+}
+.approach-step:hover h3 {
+    color: #142D43;
+}
+@media (max-width: 900px) {
+    .our-approach { padding: 78px 7%; }
+    .approach-timeline { row-gap: 38px; }
+    .approach-timeline::before { display: none; }
+    .approach-step {
+        border-left: 0;
+        padding: 0 12px 8px 0;
+    }
+    .step-top { margin-bottom: 21px; }
+    .approach-step p { max-width: 300px; }
+}
+@media (max-width: 600px) {
+    .our-approach { padding: 70px 7%; }
+    .approach-heading { margin-bottom: 42px; }
+    .approach-timeline { row-gap: 28px; }
+    .approach-step { padding-bottom: 5px; }
+    .approach-step p { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .step-number { transition: none; }
+}
