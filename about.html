@@ -277,18 +277,36 @@
 
     <div class="approach-graphic" aria-hidden="true">
         <svg viewBox="0 0 620 250" role="presentation">
-            <path class="route route-soft" d="M12 184 C72 184 70 82 142 82 S220 158 278 126 S358 36 420 68 S510 164 608 42"/>
-            <path class="route route-main" d="M18 210 C92 210 95 130 164 130 S244 34 310 72 S392 178 456 142 S535 78 606 104"/>
-            <path class="route route-thin" d="M28 36 C104 36 112 92 176 92 S270 18 330 30 S422 102 484 88 S554 20 604 22"/>
-            <path class="route route-branch" d="M164 130 C168 184 214 208 264 208 M310 72 C312 28 348 12 390 12 M456 142 C470 190 516 210 572 210"/>
-            <circle class="route-point" cx="18" cy="210" r="5"/>
-            <circle class="route-point" cx="164" cy="130" r="6"/>
-            <circle class="route-point" cx="310" cy="72" r="5"/>
-            <circle class="route-point" cx="456" cy="142" r="6"/>
-            <circle class="route-point" cx="606" cy="104" r="5"/>
-            <circle class="route-point route-point-muted" cx="142" cy="82" r="3.5"/>
-            <circle class="route-point route-point-muted" cx="420" cy="68" r="3.5"/>
-            <circle class="route-point route-point-muted" cx="572" cy="210" r="3.5"/>
+            <g class="net-lines">
+                <path class="route route-soft" d="M18 38 L112 92 L198 28 L286 78 L378 24 L470 84 L602 34"/>
+                <path class="route route-soft" d="M8 148 L112 92 L164 188 L286 78 L338 190 L470 84 L520 190 L602 34"/>
+                <path class="route route-soft" d="M18 38 L8 148 L86 226 L164 188 L252 238 L338 190 L430 232 L520 190 L612 224"/>
+                <path class="route route-soft" d="M112 92 L198 28 L226 142 L286 78 L378 24 L402 148 L470 84 L602 34"/>
+                <path class="route route-soft" d="M86 226 L164 188 L226 142 L338 190 L402 148 L520 190 L612 224"/>
+                <path class="route route-branch" d="M198 28 L226 142 L164 188 M286 78 L338 190 L252 238 M378 24 L402 148 L338 190 M470 84 L520 190 L430 232"/>
+                <path class="route route-main" d="M18 38 L112 92 L226 142 L338 190 L430 232"/>
+                <path class="route route-main" d="M198 28 L286 78 L402 148 L520 190 L612 224"/>
+                <path class="route route-thin" d="M8 148 L112 92 L198 28 M226 142 L286 78 L378 24 M338 190 L402 148 L470 84 M430 232 L520 190 L602 34"/>
+            </g>
+            <g>
+                <circle class="route-point" cx="18" cy="38" r="4.5"/>
+                <circle class="route-point" cx="112" cy="92" r="5.5"/>
+                <circle class="route-point" cx="198" cy="28" r="4"/>
+                <circle class="route-point" cx="226" cy="142" r="5"/>
+                <circle class="route-point" cx="286" cy="78" r="5.5"/>
+                <circle class="route-point" cx="338" cy="190" r="5"/>
+                <circle class="route-point" cx="402" cy="148" r="4.5"/>
+                <circle class="route-point" cx="470" cy="84" r="5.5"/>
+                <circle class="route-point" cx="520" cy="190" r="4.5"/>
+                <circle class="route-point" cx="612" cy="224" r="4"/>
+                <circle class="route-point route-point-muted" cx="8" cy="148" r="3.5"/>
+                <circle class="route-point route-point-muted" cx="86" cy="226" r="3.5"/>
+                <circle class="route-point route-point-muted" cx="164" cy="188" r="3.5"/>
+                <circle class="route-point route-point-muted" cx="252" cy="238" r="3.5"/>
+                <circle class="route-point route-point-muted" cx="378" cy="24" r="3.5"/>
+                <circle class="route-point route-point-muted" cx="430" cy="232" r="3.5"/>
+                <circle class="route-point route-point-muted" cx="602" cy="34" r="3.5"/>
+            </g>
         </svg>
         <span class="graphic-caption">A connected way of thinking</span>
     </div>
