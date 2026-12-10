@@ -800,8 +800,10 @@
     left: -48px;
     bottom: -34px;
     width: min(360px, 78%);
-    background: #fff !important;
+    background: rgb(255, 255, 255) !important;
+    background-image: none !important;
     opacity: 1 !important;
+    filter: none !important;
     backdrop-filter: none !important;
     box-shadow: 0 16px 40px rgba(20,45,67,.18);
 }
