@@ -1122,3 +1122,25 @@
 @media (prefers-reduced-motion: reduce) {
     .our-approach .approach-step { transition: none !important; }
 }
+
+
+/* HOW WE THINK — temporary neutral styling pending visual reference */
+.our-approach .approach-step {
+    border-left: 1px solid rgba(11,25,44,.09);
+}
+.our-approach .approach-step:not(:last-child)::after {
+    display: none !important;
+    content: none !important;
+}
+.our-approach .step-number {
+    border-color: rgba(96,121,145,.25);
+    background: #F7F8F7;
+    color: #607991;
+}
+.our-approach .approach-heading > span {
+    color: #607991;
+}
+.our-approach .approach-step:hover {
+    border-color: rgba(96,121,145,.24);
+    border-left-color: rgba(11,25,44,.09);
+}
