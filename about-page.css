@@ -1264,3 +1264,18 @@
     stroke-linecap: round;
     stroke-dasharray: 1 5;
 }
+
+
+/* Subtle ambient glow on the four How We Think cards */
+.our-approach .approach-step {
+    box-shadow:
+        0 5px 18px rgba(20,45,67,.035),
+        0 0 22px rgba(96,121,145,.075),
+        0 0 1px rgba(185,28,28,.045);
+}
+.our-approach .approach-step:hover {
+    box-shadow:
+        0 8px 24px rgba(20,45,67,.055),
+        0 0 26px rgba(96,121,145,.11),
+        0 0 2px rgba(185,28,28,.06);
+}
