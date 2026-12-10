@@ -791,7 +791,7 @@
 }
 
 
-/* Compact, fully opaque dispatch card overlapping the photo corner. */
+/* Compact, slightly translucent dispatch card overlapping the photo corner. */
 .about-hero-photo {
     margin-bottom: 34px;
     overflow: visible;
@@ -846,4 +846,36 @@
         padding: 13px 14px;
     }
     .about-hero-info-row { font-size: 10px; padding: 5px 0; }
+}
+
+
+/* About hero: soft concentric circular detail behind the truck photo */
+.about-hero-photo {
+    isolation: isolate;
+}
+.about-hero-photo::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -72px;
+    right: -48px;
+    width: min(108%, 520px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(96,121,145,.17);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 24px rgba(96,121,145,.035),
+        0 0 0 48px rgba(96,121,145,.025),
+        0 0 0 72px rgba(166,91,91,.022);
+    pointer-events: none;
+}
+@media (max-width: 780px) {
+    .about-hero-photo::before {
+        top: -34px;
+        right: -14px;
+        width: min(92%, 390px);
+        box-shadow:
+            0 0 0 17px rgba(96,121,145,.03),
+            0 0 0 34px rgba(166,91,91,.02);
+    }
 }
