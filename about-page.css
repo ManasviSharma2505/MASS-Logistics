@@ -879,3 +879,35 @@
             0 0 0 34px rgba(166,91,91,.02);
     }
 }
+
+
+/* Who We Are: compact capability highlights beneath the left heading */
+.who-highlights {
+    display: grid;
+    gap: 17px;
+    margin-top: 27px;
+    max-width: 390px;
+}
+.who-highlight {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #263746;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.45;
+}
+.who-highlight svg {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    fill: none;
+    stroke: #607991;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+@media (max-width: 768px) {
+    .who-highlights { margin-top: 24px; gap: 15px; }
+    .who-highlight { font-size: 13px; }
+}
