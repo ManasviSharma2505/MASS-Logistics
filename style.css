@@ -4528,3 +4528,9 @@ button:focus-visible {
         transition: none;
     }
 }
+
+
+/* Subtle brand tint for the updated Discover MASS metric */
+.mass-proof-item:first-child strong {
+    color: #607991;
+}
