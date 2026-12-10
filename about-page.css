@@ -1023,3 +1023,102 @@
         pointer-events: none;
     }
 }
+
+
+/* HOW WE THINK — editorial cards with a connected route detail */
+.our-approach {
+    background: #F8F9FA;
+    color: #0B192C;
+}
+.our-approach .approach-heading > span {
+    color: #C8322B;
+    letter-spacing: .18em;
+    font-weight: 750;
+}
+.our-approach .approach-heading h2 {
+    color: #0B192C;
+    letter-spacing: -.045em;
+}
+.our-approach .approach-heading h2 span {
+    color: #718092;
+}
+.our-approach .approach-heading p {
+    color: #667586;
+}
+.our-approach .approach-timeline {
+    position: relative;
+    gap: 20px;
+}
+.our-approach .approach-step {
+    position: relative;
+    min-height: 232px;
+    padding: 26px 23px 25px;
+    border: 1px solid rgba(11,25,44,.09);
+    border-left: 3px solid #C8322B;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #FFFFFF 0%, #F4F6F7 100%);
+    box-shadow: 0 10px 28px rgba(11,25,44,.055);
+}
+.our-approach .step-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 26px;
+}
+.our-approach .step-number {
+    position: relative;
+    z-index: 3;
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(200,50,43,.2);
+    border-radius: 50%;
+    background: #FCEFED;
+    color: #B92E29;
+    font: 750 11px Manrope, "DM Sans", sans-serif;
+    letter-spacing: .04em;
+}
+.our-approach .step-dot { display: none; }
+.our-approach .approach-step h3 {
+    margin: 0 0 11px;
+    color: #0B192C;
+    font: 700 18px Manrope, "DM Sans", sans-serif;
+    letter-spacing: -.025em;
+}
+.our-approach .approach-step p {
+    color: #687687;
+    font-size: 12.5px;
+    line-height: 1.8;
+}
+.our-approach .approach-step:hover {
+    transform: translateY(-3px);
+    border-color: rgba(200,50,43,.22);
+    border-left-color: #C8322B;
+    box-shadow: 0 15px 32px rgba(11,25,44,.085);
+}
+@media (min-width: 901px) {
+    .our-approach .approach-timeline { column-gap: 24px; }
+    .our-approach .approach-step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        top: 45px;
+        left: calc(100% + 1px);
+        width: 24px;
+        height: 18px;
+        background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath d='M0 12 C10 0 14 0 24 12 S38 24 48 12' fill='none' stroke='%23C8322B' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='2' cy='12' r='2.5' fill='%23C8322B'/%3E%3Ccircle cx='46' cy='12' r='2.5' fill='%23C8322B'/%3E%3C/svg%3E");
+        pointer-events: none;
+    }
+}
+@media (max-width: 900px) {
+    .our-approach .approach-timeline { gap: 15px; }
+    .our-approach .approach-step { min-height: 205px; }
+}
+@media (max-width: 560px) {
+    .our-approach .approach-timeline { gap: 12px; }
+    .our-approach .approach-step { min-height: 0; padding: 21px 20px; }
+    .our-approach .step-top { margin-bottom: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .our-approach .approach-step { transition: none !important; }
+}
