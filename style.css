@@ -4530,7 +4530,11 @@ button:focus-visible {
 }
 
 
-/* Subtle brand tint for the updated Discover MASS metric */
-.mass-proof-item:first-child strong {
-    color: #A65B5B;
+/* Subtle logo-red tint across all four Discover MASS proof boxes */
+.mass-proof-item {
+    background-color: rgba(166, 91, 91, 0.055);
+}
+
+.mass-proof-item strong {
+    color: var(--navy);
 }
