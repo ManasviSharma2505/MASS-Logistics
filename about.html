@@ -278,34 +278,25 @@
     <div class="approach-graphic" aria-hidden="true">
         <svg viewBox="0 0 620 250" role="presentation">
             <g class="net-lines">
-                <path class="route route-soft" d="M18 38 L112 92 L198 28 L286 78 L378 24 L470 84 L602 34"/>
-                <path class="route route-soft" d="M8 148 L112 92 L164 188 L286 78 L338 190 L470 84 L520 190 L602 34"/>
-                <path class="route route-soft" d="M18 38 L8 148 L86 226 L164 188 L252 238 L338 190 L430 232 L520 190 L612 224"/>
-                <path class="route route-soft" d="M112 92 L198 28 L226 142 L286 78 L378 24 L402 148 L470 84 L602 34"/>
-                <path class="route route-soft" d="M86 226 L164 188 L226 142 L338 190 L402 148 L520 190 L612 224"/>
-                <path class="route route-branch" d="M198 28 L226 142 L164 188 M286 78 L338 190 L252 238 M378 24 L402 148 L338 190 M470 84 L520 190 L430 232"/>
-                <path class="route route-main" d="M18 38 L112 92 L226 142 L338 190 L430 232"/>
-                <path class="route route-main" d="M198 28 L286 78 L402 148 L520 190 L612 224"/>
-                <path class="route route-thin" d="M8 148 L112 92 L198 28 M226 142 L286 78 L378 24 M338 190 L402 148 L470 84 M430 232 L520 190 L602 34"/>
+                <!-- Horizontal mesh lines -->
+                <path class="route route-soft" d="M12 30 H608 M12 70 H608 M12 110 H608 M12 150 H608 M12 190 H608 M12 230 H608"/>
+                <!-- Vertical mesh lines -->
+                <path class="route route-soft" d="M30 12 V238 M90 12 V238 M150 12 V238 M210 12 V238 M270 12 V238 M330 12 V238 M390 12 V238 M450 12 V238 M510 12 V238 M570 12 V238"/>
+                <!-- A few stronger grid lines -->
+                <path class="route route-main" d="M12 110 H608 M270 12 V238 M510 12 V238"/>
+                <path class="route route-branch" d="M12 190 H608 M390 12 V238"/>
+                <!-- Subtle broken sections keep the mesh light and organic -->
+                <path class="route route-thin" d="M90 12 V70 M150 150 V238 M330 12 V70 M450 110 V190"/>
             </g>
             <g>
-                <circle class="route-point" cx="18" cy="38" r="4.5"/>
-                <circle class="route-point" cx="112" cy="92" r="5.5"/>
-                <circle class="route-point" cx="198" cy="28" r="4"/>
-                <circle class="route-point" cx="226" cy="142" r="5"/>
-                <circle class="route-point" cx="286" cy="78" r="5.5"/>
-                <circle class="route-point" cx="338" cy="190" r="5"/>
-                <circle class="route-point" cx="402" cy="148" r="4.5"/>
-                <circle class="route-point" cx="470" cy="84" r="5.5"/>
-                <circle class="route-point" cx="520" cy="190" r="4.5"/>
-                <circle class="route-point" cx="612" cy="224" r="4"/>
-                <circle class="route-point route-point-muted" cx="8" cy="148" r="3.5"/>
-                <circle class="route-point route-point-muted" cx="86" cy="226" r="3.5"/>
-                <circle class="route-point route-point-muted" cx="164" cy="188" r="3.5"/>
-                <circle class="route-point route-point-muted" cx="252" cy="238" r="3.5"/>
-                <circle class="route-point route-point-muted" cx="378" cy="24" r="3.5"/>
-                <circle class="route-point route-point-muted" cx="430" cy="232" r="3.5"/>
-                <circle class="route-point route-point-muted" cx="602" cy="34" r="3.5"/>
+                <circle class="route-point" cx="150" cy="110" r="5"/>
+                <circle class="route-point" cx="270" cy="70" r="5"/>
+                <circle class="route-point" cx="390" cy="150" r="5.5"/>
+                <circle class="route-point" cx="510" cy="110" r="5"/>
+                <circle class="route-point route-point-muted" cx="90" cy="190" r="3.5"/>
+                <circle class="route-point route-point-muted" cx="210" cy="30" r="3.5"/>
+                <circle class="route-point route-point-muted" cx="330" cy="230" r="3.5"/>
+                <circle class="route-point route-point-muted" cx="570" cy="70" r="3.5"/>
             </g>
         </svg>
         <span class="graphic-caption">A connected way of thinking</span>
