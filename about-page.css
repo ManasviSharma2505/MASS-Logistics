@@ -701,8 +701,8 @@
     padding: 17px 19px;
     border: 1px solid rgba(20,45,67,.12);
     border-radius: 9px;
-    background: rgba(255,255,255,.97);
-    box-shadow: 0 13px 34px rgba(20,45,67,.14);
+    background: #fff;
+    box-shadow: 0 15px 38px rgba(20,45,67,.17);
 }
 .about-hero-info-title {
     margin-bottom: 11px;
@@ -795,16 +795,16 @@
 .about-hero-photo { margin-bottom: 28px; }
 .about-hero-info {
     left: -34px;
-    bottom: -22px;
+    bottom: -30px;
 }
 @media (max-width: 900px) {
-    .about-hero-info { left: -20px; bottom: -18px; }
+    .about-hero-info { left: -20px; bottom: -25px; }
 }
 @media (max-width: 780px) {
     .about-hero-photo { margin-bottom: 28px; }
-    .about-hero-info { left: 15px; bottom: -20px; }
+    .about-hero-info { left: 15px; bottom: -25px; }
 }
 @media (max-width: 480px) {
     .about-hero-photo { margin-bottom: 26px; }
-    .about-hero-info { left: 10px; bottom: -18px; }
+    .about-hero-info { left: 10px; bottom: -22px; }
 }
