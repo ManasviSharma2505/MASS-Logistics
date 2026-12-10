@@ -5222,3 +5222,16 @@ a.solution-card:focus-visible .solution-arrow {
         transition: none !important;
     }
 }
+
+
+/* Shared MASS red-and-blue balance across homepage card sections */
+.why-number {
+    color: var(--blue);
+    background: rgba(227, 235, 240, 0.82);
+    border-color: rgba(96, 121, 145, 0.18);
+}
+
+.why-card:hover .why-number {
+    background: rgba(211, 224, 232, 0.95);
+    border-color: rgba(96, 121, 145, 0.24);
+}
