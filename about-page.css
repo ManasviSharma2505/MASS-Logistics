@@ -803,8 +803,8 @@
     max-width: calc(100% + 42px);
     box-sizing: border-box;
     padding: 15px 17px;
-    background: #fff !important;
-    background-color: #fff !important;
+    background: rgba(255, 255, 255, .90) !important;
+    background-color: rgba(255, 255, 255, .90) !important;
     background-image: none !important;
     opacity: 1 !important;
     filter: none !important;
