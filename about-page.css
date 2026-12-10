@@ -664,3 +664,85 @@
 @media (max-width: 780px) {
     .about-hero::after { content: none !important; display: none !important; }
 }
+
+
+/* About hero: truck-led visual, matching the supplied layout reference */
+.about-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(420px, .92fr);
+    gap: clamp(34px, 5vw, 72px);
+}
+.about-hero::after { display: none !important; content: none !important; }
+.about-hero-content { position: relative; z-index: 2; }
+.about-hero-content h1 .highlight-word::after { display: none !important; content: none !important; }
+.about-hero-photo {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    justify-self: end;
+    padding: 9px;
+    border: 1px solid rgba(20,45,67,.12);
+    border-radius: 13px;
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 22px 54px rgba(20,45,67,.12);
+}
+.about-hero-photo > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.24 / 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}
+.about-hero-info {
+    position: absolute;
+    left: -38px;
+    bottom: 24px;
+    width: min(275px, 76%);
+    padding: 17px 19px;
+    border: 1px solid rgba(20,45,67,.12);
+    border-radius: 9px;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 13px 34px rgba(20,45,67,.14);
+}
+.about-hero-info-title {
+    margin-bottom: 11px;
+    color: #607991;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .15em;
+}
+.about-hero-info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    color: #263746;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.about-info-icon {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(96,121,145,.11);
+    color: #607991;
+    font-size: 14px;
+}
+@media (max-width: 900px) {
+    .about-hero { grid-template-columns: minmax(0,1fr) minmax(320px,.9fr); gap: 28px; }
+    .about-hero-info { left: -20px; }
+}
+@media (max-width: 780px) {
+    .about-hero { grid-template-columns: 1fr; }
+    .about-hero-photo { justify-self: stretch; max-width: none; margin: 0 0 12px; }
+    .about-hero-info { left: 15px; bottom: 22px; }
+}
+@media (max-width: 480px) {
+    .about-hero-info { width: min(260px, 86%); left: 10px; bottom: 16px; padding: 13px 15px; }
+    .about-hero-info-row { font-size: 10px; padding: 6px 0; }
+}
