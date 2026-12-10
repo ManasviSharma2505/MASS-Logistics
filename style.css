@@ -4338,3 +4338,193 @@ button:focus-visible {
 .homepage-services-link span { transition: transform .25s ease; }
 .homepage-services-link:hover { color: var(--blue); }
 .homepage-services-link:hover span { transform: translate(3px,-3px); }
+
+
+/* ========================================
+   DISCOVER MASS — VISUAL REFINEMENT
+   Existing copy and colour palette preserved
+======================================== */
+
+.intro-section {
+    position: relative;
+    overflow: hidden;
+    padding-top: 108px;
+    padding-bottom: 92px;
+    background:
+        radial-gradient(ellipse at 4% 12%, rgba(96, 121, 145, 0.055), transparent 34%),
+        var(--off-white);
+}
+
+.intro-label {
+    margin-bottom: 54px;
+}
+
+.intro-layout {
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+    gap: clamp(48px, 6vw, 88px);
+    align-items: center;
+}
+
+.intro-left {
+    padding-right: 18px;
+}
+
+.intro-left h2 {
+    max-width: 590px;
+    font-size: clamp(39px, 4.15vw, 57px);
+    line-height: 1.17;
+    letter-spacing: -1.8px;
+}
+
+.intro-left h2 span {
+    margin-top: 5px;
+}
+
+.intro-accent {
+    margin-top: 30px;
+}
+
+.intro-right {
+    border-left-color: #D4DDE2;
+    padding: 8px 0 8px 42px;
+}
+
+.intro-right h3 {
+    max-width: 620px;
+    font-size: clamp(20px, 1.8vw, 23px);
+    line-height: 1.42;
+    margin-bottom: 22px;
+}
+
+.intro-right p {
+    max-width: 650px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: #526372;
+    margin-bottom: 16px;
+}
+
+.intro-link {
+    margin-top: 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(96, 121, 145, 0.45);
+}
+
+.mass-proof-strip {
+    margin-top: 68px;
+    border-top-color: #D4DDE2;
+    border-bottom-color: #D4DDE2;
+}
+
+.mass-proof-item {
+    min-height: 132px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    gap: 14px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.mass-proof-item + .mass-proof-item {
+    border-left-color: #D4DDE2;
+    padding-left: 28px;
+}
+
+.mass-proof-item strong {
+    font-size: clamp(29px, 3.1vw, 41px);
+    letter-spacing: -1.8px;
+}
+
+.mass-proof-item span {
+    max-width: 190px;
+    font-size: 9px;
+    letter-spacing: 1.35px;
+    line-height: 1.7;
+}
+
+@media (hover: hover) {
+    .mass-proof-item:hover {
+        background: rgba(233, 237, 239, 0.55);
+        transform: translateY(-3px);
+    }
+}
+
+.intro-section.reveal-ready .intro-label,
+.intro-section.reveal-ready .intro-left,
+.intro-section.reveal-ready .intro-right,
+.intro-section.reveal-ready .mass-proof-item {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.intro-section.is-visible .intro-label,
+.intro-section.is-visible .intro-left,
+.intro-section.is-visible .intro-right,
+.intro-section.is-visible .mass-proof-item {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.intro-section.is-visible .intro-left { transition-delay: 0.12s; }
+.intro-section.is-visible .intro-right { transition-delay: 0.22s; }
+.intro-section.is-visible .mass-proof-item:nth-child(1) { transition-delay: 0.12s; }
+.intro-section.is-visible .mass-proof-item:nth-child(2) { transition-delay: 0.2s; }
+.intro-section.is-visible .mass-proof-item:nth-child(3) { transition-delay: 0.28s; }
+.intro-section.is-visible .mass-proof-item:nth-child(4) { transition-delay: 0.36s; }
+
+@media (max-width: 768px) {
+    .intro-section {
+        padding-top: 78px;
+        padding-bottom: 72px;
+    }
+
+    .intro-layout {
+        gap: 34px;
+    }
+
+    .intro-left h2 {
+        max-width: 620px;
+        font-size: 42px;
+        letter-spacing: -1.2px;
+    }
+
+    .intro-right {
+        padding: 27px 0 0;
+    }
+
+    .mass-proof-strip {
+        margin-top: 48px;
+    }
+}
+
+@media (max-width: 480px) {
+    .intro-left h2 {
+        font-size: 35px;
+        letter-spacing: -0.8px;
+    }
+
+    .mass-proof-item {
+        min-height: 112px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-section.reveal-ready .intro-label,
+    .intro-section.reveal-ready .intro-left,
+    .intro-section.reveal-ready .intro-right,
+    .intro-section.reveal-ready .mass-proof-item {
+        opacity: 1;
+        transform: none;
+    }
+
+    .intro-section.is-visible .intro-label,
+    .intro-section.is-visible .intro-left,
+    .intro-section.is-visible .intro-right,
+    .intro-section.is-visible .mass-proof-item {
+        transition: none;
+    }
+
+    .mass-proof-item {
+        transition: none;
+    }
+}
