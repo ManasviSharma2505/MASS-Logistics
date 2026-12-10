@@ -924,3 +924,77 @@
 .principle-arrow {
     display: none !important;
 }
+
+/* HOW WE THINK — present all four principles as matching cards */
+.our-approach .approach-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.our-approach .approach-timeline::before {
+    display: none;
+}
+.our-approach .approach-step {
+    min-width: 0;
+    min-height: 220px;
+    padding: 24px 21px;
+    border: 1px solid rgba(20,45,67,.10);
+    border-radius: 7px;
+    background: linear-gradient(150deg, #fff 0%, #F5F7F7 100%);
+    box-shadow: 0 7px 22px rgba(20,45,67,.045);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.our-approach .step-top {
+    width: 100%;
+    margin-bottom: 27px;
+}
+.our-approach .step-number {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(96,121,145,.25);
+    border-radius: 50%;
+    background: #F7F8F7;
+    color: #607991;
+    font-size: 11px;
+}
+.our-approach .step-dot {
+    display: none;
+}
+.our-approach .approach-step h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+.our-approach .approach-step p {
+    max-width: none;
+    font-size: 12.5px;
+    line-height: 1.75;
+}
+.our-approach .approach-step:hover {
+    transform: translateY(-3px);
+    border-color: rgba(166,91,91,.28);
+    box-shadow: 0 13px 28px rgba(20,45,67,.075);
+}
+@media (max-width: 900px) {
+    .our-approach .approach-timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+    .our-approach .approach-step { min-height: 195px; }
+}
+@media (max-width: 560px) {
+    .our-approach .approach-timeline {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .our-approach .approach-step {
+        min-height: 0;
+        padding: 20px;
+    }
+    .our-approach .step-top { margin-bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .our-approach .approach-step { transition: none; }
+}
