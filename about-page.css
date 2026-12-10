@@ -1250,3 +1250,17 @@
     .our-approach .approach-graphic { margin: -8px 0 0; }
     .approach-graphic .graphic-caption { font-size: 8px; }
 }
+
+
+/* Fine background map lines for the How We Think illustration */
+.approach-graphic .route-soft {
+    stroke: rgba(96,121,145,.13);
+    stroke-width: 1.15;
+}
+.approach-graphic .map-dotted {
+    fill: none;
+    stroke: rgba(96,121,145,.24);
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 1 5;
+}
