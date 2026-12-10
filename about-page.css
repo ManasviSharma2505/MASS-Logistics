@@ -881,21 +881,24 @@
 }
 
 
-/* Who We Are: compact capability highlights beneath the left heading */
+/* Who We Are: two compact highlights on one horizontal line */
 .who-highlights {
-    display: grid;
-    gap: 17px;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: clamp(18px, 2.2vw, 30px);
     margin-top: 27px;
-    max-width: 390px;
+    max-width: 100%;
 }
 .who-highlight {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 10px;
+    min-width: 0;
     color: #263746;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 650;
-    line-height: 1.45;
+    line-height: 1.4;
 }
 .who-highlight svg {
     width: 25px;
@@ -907,7 +910,11 @@
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-@media (max-width: 768px) {
-    .who-highlights { margin-top: 24px; gap: 15px; }
-    .who-highlight { font-size: 13px; }
+@media (max-width: 900px) {
+    .who-highlights { gap: 16px; }
+    .who-highlight { font-size: 12px; }
+}
+@media (max-width: 560px) {
+    .who-highlights { flex-wrap: wrap; gap: 13px 20px; }
+    .who-highlight { font-size: 12px; }
 }
