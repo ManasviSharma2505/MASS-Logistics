@@ -4923,3 +4923,22 @@ button:focus-visible {
         transition: none;
     }
 }
+
+
+/* Subtle in-context links to related MASS Dispatch resources */
+.term-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(166, 91, 91, .48);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color .2s ease, text-decoration-color .2s ease;
+}
+.term-link:hover,
+.term-link:focus-visible {
+    color: #a65b5b;
+    text-decoration-color: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+    .term-link { transition: none; }
+}
