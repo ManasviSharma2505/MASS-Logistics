@@ -1029,3 +1029,183 @@
 @media (prefers-reduced-motion: reduce) {
     .step-number { transition: none; }
 }
+
+
+/* HOW WE THINK — map-inspired route connecting the four principle cards */
+.our-approach {
+    padding: clamp(78px, 8vw, 108px) max(6%, calc((100% - 1280px) / 2));
+    background: #F7F8F7;
+}
+.approach-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, .78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(34px, 5vw, 76px);
+}
+.approach-heading {
+    max-width: 460px;
+    margin: 0;
+}
+.approach-heading > span {
+    display: block;
+    margin-bottom: 20px;
+    color: #607991;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+}
+.approach-heading h2 {
+    margin-bottom: 22px;
+    color: #142D43;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 3.5vw, 48px);
+    font-weight: 650;
+    line-height: 1.14;
+    letter-spacing: -.045em;
+}
+.approach-heading h2 span {
+    display: block;
+    color: #71869a;
+    font-weight: 450;
+}
+.approach-heading p {
+    max-width: 420px;
+    color: #536575;
+    font-size: 14px;
+    line-height: 1.85;
+}
+.approach-map {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(150px, auto));
+    gap: 34px 42px;
+    min-height: 390px;
+    padding: 24px 18px;
+    isolation: isolate;
+}
+.approach-map-lines {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.map-streets path {
+    fill: none;
+    stroke: rgba(96,121,145,.10);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 7;
+}
+.map-route-shadow {
+    fill: none;
+    stroke: rgba(166,91,91,.13);
+    stroke-width: 13;
+    stroke-linecap: round;
+}
+.map-route {
+    fill: none;
+    stroke: #A65B5B;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-dasharray: 5 8;
+}
+.approach-step {
+    position: relative;
+    align-self: center;
+    z-index: 1;
+    min-width: 0;
+    padding: 17px 17px 18px;
+    border: 1px solid rgba(20,45,67,.10);
+    border-radius: 10px;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 10px 28px rgba(20,45,67,.055);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.approach-step-one { grid-column: 1; grid-row: 1; }
+.approach-step-two { grid-column: 2; grid-row: 1; }
+.approach-step-three { grid-column: 2; grid-row: 2; }
+.approach-step-four { grid-column: 1; grid-row: 2; }
+.approach-step .step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 13px;
+}
+.approach-step .step-number {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(96,121,145,.25);
+    border-radius: 50%;
+    background: #F7F8F7;
+    color: #607991;
+    font-size: 11px;
+    font-weight: 750;
+}
+.step-pin {
+    width: 9px;
+    height: 9px;
+    border: 2px solid #A65B5B;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(166,91,91,.09);
+}
+.approach-step h3 {
+    margin: 0 0 8px;
+    color: #142D43;
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 650;
+}
+.approach-step p {
+    margin: 0;
+    color: #5b6b78;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.approach-step:hover {
+    transform: translateY(-3px);
+    border-color: rgba(166,91,91,.28);
+    box-shadow: 0 15px 34px rgba(20,45,67,.09);
+}
+@media (max-width: 900px) {
+    .approach-layout {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+    .approach-heading { max-width: 650px; }
+    .approach-map { min-height: 360px; }
+}
+@media (max-width: 600px) {
+    .our-approach { padding: 68px 7%; }
+    .approach-map {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 16px;
+        min-height: 0;
+        padding: 4px 0 4px 22px;
+    }
+    .approach-map-lines { display: none; }
+    .approach-map::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        bottom: 20px;
+        left: 5px;
+        width: 1px;
+        background: repeating-linear-gradient(to bottom, rgba(166,91,91,.65) 0 5px, transparent 5px 10px);
+    }
+    .approach-step-one,.approach-step-two,.approach-step-three,.approach-step-four {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .approach-step { padding: 15px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .approach-step { transition: none; }
+}
