@@ -277,29 +277,48 @@
 
     <div class="approach-graphic" aria-hidden="true">
         <svg viewBox="0 0 620 250" role="presentation">
-            <g class="net-lines">
-                <!-- Horizontal mesh lines -->
-                <path class="route route-soft" d="M12 30 H608 M12 70 H608 M12 110 H608 M12 150 H608 M12 190 H608 M12 230 H608"/>
-                <!-- Vertical mesh lines -->
-                <path class="route route-soft" d="M30 12 V238 M90 12 V238 M150 12 V238 M210 12 V238 M270 12 V238 M330 12 V238 M390 12 V238 M450 12 V238 M510 12 V238 M570 12 V238"/>
-                <!-- A few stronger grid lines -->
-                <path class="route route-main" d="M12 110 H608 M270 12 V238 M510 12 V238"/>
-                <path class="route route-branch" d="M12 190 H608 M390 12 V238"/>
-                <!-- Subtle broken sections keep the mesh light and organic -->
-                <path class="route route-thin" d="M90 12 V70 M150 150 V238 M330 12 V70 M450 110 V190"/>
+            <defs>
+                <linearGradient id="movement-route" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#9AABB8"/>
+                    <stop offset=".52" stop-color="#607991"/>
+                    <stop offset="1" stop-color="#142D43"/>
+                </linearGradient>
+                <radialGradient id="movement-glow">
+                    <stop offset="0" stop-color="#607991" stop-opacity=".16"/>
+                    <stop offset="1" stop-color="#607991" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <g class="map-contours">
+                <path class="route route-soft" d="M-18 54 C55 8 117 9 176 42 S294 93 359 54 S493 -2 645 40"/>
+                <path class="route route-soft" d="M-24 83 C48 38 119 39 178 70 S294 121 365 82 S502 25 646 68"/>
+                <path class="route route-soft" d="M-28 116 C42 73 119 72 184 101 S298 151 371 113 S510 57 650 99"/>
+                <path class="route route-soft" d="M-25 151 C49 109 125 107 190 135 S304 185 378 148 S514 92 650 132"/>
+                <path class="route route-soft" d="M-18 187 C59 145 133 143 199 170 S310 219 386 182 S519 128 645 166"/>
+                <path class="route route-soft" d="M-8 220 C68 181 144 178 208 204 S316 248 395 214 S527 160 640 198"/>
+                <path class="route route-soft" d="M88 -15 C57 40 69 88 112 128 S161 208 133 267"/>
+                <path class="route route-soft" d="M140 -18 C109 38 121 88 163 128 S213 207 185 268"/>
+                <path class="route route-soft" d="M472 -18 C438 35 448 82 489 122 S539 203 511 268"/>
+                <path class="route route-soft" d="M525 -18 C491 34 502 82 543 122 S592 203 565 268"/>
             </g>
+            <circle cx="330" cy="124" r="112" fill="url(#movement-glow)"/>
+            <path d="M54 188 C112 188 117 115 185 115 S270 179 329 139 S419 52 472 80 S523 145 580 54"
+                  fill="none" stroke="url(#movement-route)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M54 188 C112 188 117 115 185 115 S270 179 329 139 S419 52 472 80 S523 145 580 54"
+                  fill="none" stroke="#F7F8F7" stroke-opacity=".72" stroke-width="1.2" stroke-linecap="round"/>
             <g>
-                <circle class="route-point" cx="150" cy="110" r="5"/>
-                <circle class="route-point" cx="270" cy="70" r="5"/>
-                <circle class="route-point" cx="390" cy="150" r="5.5"/>
-                <circle class="route-point" cx="510" cy="110" r="5"/>
-                <circle class="route-point route-point-muted" cx="90" cy="190" r="3.5"/>
-                <circle class="route-point route-point-muted" cx="210" cy="30" r="3.5"/>
-                <circle class="route-point route-point-muted" cx="330" cy="230" r="3.5"/>
-                <circle class="route-point route-point-muted" cx="570" cy="70" r="3.5"/>
+                <circle cx="54" cy="188" r="13" fill="#607991" opacity=".10"/>
+                <circle cx="54" cy="188" r="5.5" fill="#F7F8F7" stroke="#607991" stroke-width="3"/>
+                <circle cx="185" cy="115" r="13" fill="#607991" opacity=".10"/>
+                <circle cx="185" cy="115" r="5.5" fill="#F7F8F7" stroke="#607991" stroke-width="3"/>
+                <circle cx="329" cy="139" r="15" fill="#607991" opacity=".12"/>
+                <circle cx="329" cy="139" r="6" fill="#F7F8F7" stroke="#607991" stroke-width="3"/>
+                <circle cx="472" cy="80" r="13" fill="#607991" opacity=".10"/>
+                <circle cx="472" cy="80" r="5.5" fill="#F7F8F7" stroke="#607991" stroke-width="3"/>
+                <circle cx="580" cy="54" r="13" fill="#142D43" opacity=".08"/>
+                <circle cx="580" cy="54" r="5.5" fill="#F7F8F7" stroke="#142D43" stroke-width="3"/>
             </g>
         </svg>
-        <span class="graphic-caption">A connected way of thinking</span>
+        <span class="graphic-caption">A clearer path through every movement</span>
     </div>
 
     <div class="approach-timeline">
