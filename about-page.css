@@ -789,3 +789,22 @@
         transform: none !important;
     }
 }
+
+
+/* Let the dispatch card overlap the lower edge of the truck photo */
+.about-hero-photo { margin-bottom: 28px; }
+.about-hero-info {
+    left: -34px;
+    bottom: -22px;
+}
+@media (max-width: 900px) {
+    .about-hero-info { left: -20px; bottom: -18px; }
+}
+@media (max-width: 780px) {
+    .about-hero-photo { margin-bottom: 28px; }
+    .about-hero-info { left: 15px; bottom: -20px; }
+}
+@media (max-width: 480px) {
+    .about-hero-photo { margin-bottom: 26px; }
+    .about-hero-info { left: 10px; bottom: -18px; }
+}
