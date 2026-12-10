@@ -62,6 +62,30 @@ document.addEventListener("keydown", function (event) {
 
 });
 
+
+
+// DISCOVER MASS SECTION SCROLL REVEAL
+
+const introSection = document.querySelector(".intro-section");
+
+if (introSection && "IntersectionObserver" in window) {
+    introSection.classList.add("reveal-ready");
+
+    const introObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    introSection.classList.add("is-visible");
+                    observer.unobserve(introSection);
+                }
+            });
+        },
+        { threshold: 0.18 }
+    );
+
+    introObserver.observe(introSection);
+}
+
 // PHILOSOPHY SECTION SCROLL ANIMATION
 
 const philosophySection = document.querySelector(".philosophy-section");
