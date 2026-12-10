@@ -746,3 +746,23 @@
     .about-hero-info { width: min(260px, 86%); left: 10px; bottom: 16px; padding: 13px 15px; }
     .about-hero-info-row { font-size: 10px; padding: 6px 0; }
 }
+
+
+/* Very subtle, slow hero-photo breathing motion */
+.about-hero-photo > img {
+    transform: scale(1);
+    transform-origin: center center;
+    animation: mass-hero-photo-drift 48s ease-in-out infinite alternate;
+    will-change: transform;
+}
+@keyframes mass-hero-photo-drift {
+    from { transform: scale(1); }
+    to { transform: scale(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .about-hero-photo > img {
+        animation: none !important;
+        transform: none !important;
+        will-change: auto;
+    }
+}
