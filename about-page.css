@@ -1315,3 +1315,44 @@
     .approach-step h3 { font-size: 14px; }
     .approach-step p { font-size: 11px; }
 }
+
+
+/* HOW WE THINK — full-width row of four principles beneath the intro and graph */
+.approach-layout {
+    grid-template-rows: auto auto;
+    align-items: start;
+}
+.approach-map {
+    grid-column: 2;
+    grid-row: 1;
+}
+.approach-layout > .approach-steps {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+}
+.approach-layout > .approach-steps .approach-step {
+    min-height: 150px;
+    padding: 18px 17px;
+}
+.approach-layout > .approach-steps .approach-step p {
+    max-width: none;
+    font-size: 12px;
+    line-height: 1.65;
+}
+@media (max-width: 900px) {
+    .approach-map { grid-column: 1; grid-row: 2; }
+    .approach-layout > .approach-steps {
+        grid-column: 1;
+        grid-row: 3;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+@media (max-width: 620px) {
+    .approach-layout > .approach-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
