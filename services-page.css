@@ -354,3 +354,30 @@
 @media (max-width: 600px) {
     .services-minimal-footer { padding: 20px 6%; }
 }
+
+
+/* Pricing shortcut in the services-page hero */
+.services-pricing-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-left: 22px;
+    color: #607991;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease, gap .2s ease;
+}
+.services-pricing-link:hover {
+    color: #a65b5b;
+    gap: 13px;
+}
+.about-pricing { scroll-margin-top: 105px; }
+@media (max-width: 640px) {
+    .services-pricing-link {
+        margin: 16px 0 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .services-pricing-link { transition: none; }
+}
