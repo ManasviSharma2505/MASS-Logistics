@@ -646,3 +646,21 @@
 @media (prefers-reduced-motion: reduce) {
     .about-hero-btn { transition: none; }
 }
+
+
+/* Remove decorative hero graphics and headline underline */
+.about-hero::after {
+    content: none !important;
+    display: none !important;
+}
+.about-hero-content h1 .highlight-word::after {
+    content: none !important;
+    display: none !important;
+}
+.about-hero-content h1 .highlight-word {
+    text-decoration: none !important;
+    background: none !important;
+}
+@media (max-width: 780px) {
+    .about-hero::after { content: none !important; display: none !important; }
+}
