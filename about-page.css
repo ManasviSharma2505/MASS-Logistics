@@ -791,46 +791,59 @@
 }
 
 
-/* Dispatch info card: overlap the lower-left photo corner like the supplied reference. */
+/* Compact, fully opaque dispatch card overlapping the photo corner. */
 .about-hero-photo {
     margin-bottom: 34px;
     overflow: visible;
 }
 .about-hero-info {
-    left: -48px;
-    bottom: -34px;
-    width: min(360px, 78%);
-    background: rgb(255, 255, 255) !important;
+    left: -42px;
+    bottom: -30px;
+    width: 300px;
+    max-width: calc(100% + 42px);
+    box-sizing: border-box;
+    padding: 15px 17px;
+    background: #fff !important;
+    background-color: #fff !important;
     background-image: none !important;
     opacity: 1 !important;
     filter: none !important;
+    -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    box-shadow: 0 16px 40px rgba(20,45,67,.18);
+    box-shadow: 0 16px 38px rgba(20,45,67,.16);
+}
+.about-hero-info-title {
+    margin-bottom: 8px;
+}
+.about-hero-info-row {
+    padding: 6px 0;
 }
 @media (max-width: 1100px) {
     .about-hero-info {
-        left: -42px;
-        width: min(340px, 78%);
+        left: -34px;
+        width: 290px;
+        max-width: calc(100% + 34px);
     }
 }
 @media (max-width: 900px) {
-    .about-hero-info { left: -34px; bottom: -30px; }
+    .about-hero-info { left: -28px; bottom: -28px; }
 }
 @media (max-width: 780px) {
-    .about-hero-photo { margin-bottom: 34px; }
+    .about-hero-photo { margin-bottom: 32px; }
     .about-hero-info {
         left: 15px;
-        bottom: -30px;
-        width: min(330px, 86%);
+        bottom: -28px;
+        width: min(300px, calc(100% - 30px));
+        max-width: none;
     }
 }
 @media (max-width: 480px) {
-    .about-hero-photo { margin-bottom: 30px; }
+    .about-hero-photo { margin-bottom: 28px; }
     .about-hero-info {
         left: 10px;
-        bottom: -25px;
-        width: min(290px, 88%);
-        padding: 13px 15px;
+        bottom: -24px;
+        width: min(285px, calc(100% - 20px));
+        padding: 13px 14px;
     }
-    .about-hero-info-row { font-size: 10px; padding: 6px 0; }
+    .about-hero-info-row { font-size: 10px; padding: 5px 0; }
 }
