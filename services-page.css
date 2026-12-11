@@ -381,3 +381,59 @@
 @media (prefers-reduced-motion: reduce) {
     .services-pricing-link { transition: none; }
 }
+
+
+/* Subtle route-network artwork in the Services hero */
+.services-route-visual {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: 4.5%;
+    width: min(43vw, 650px);
+    transform: translateY(-48%);
+    opacity: .78;
+    pointer-events: none;
+}
+.services-route-visual svg { display: block; width: 100%; height: auto; overflow: visible; }
+.services-route-visual .route-map-lines path {
+    fill: none;
+    stroke: rgba(184, 204, 218, .19);
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-dasharray: 2 8;
+}
+.services-route-visual .route-main-line {
+    fill: none;
+    stroke: rgba(190, 210, 224, .72);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 7 10;
+    animation: services-route-drift 24s linear infinite;
+}
+.services-route-visual .route-nodes circle {
+    fill: #AFC2D1;
+    stroke: rgba(220, 231, 238, .35);
+    stroke-width: 7;
+    paint-order: stroke;
+}
+.services-route-visual .route-nodes circle:last-child {
+    fill: #A96868;
+    stroke: rgba(169, 104, 104, .17);
+}
+.services-route-visual .route-minor-nodes circle {
+    fill: #AFC2D1;
+    opacity: .72;
+}
+@keyframes services-route-drift {
+    to { stroke-dashoffset: -170; }
+}
+@media (max-width: 900px) {
+    .services-route-visual { right: -8%; width: 58vw; opacity: .42; }
+}
+@media (max-width: 600px) {
+    .services-route-visual { right: -30%; top: 62%; width: 88vw; opacity: .2; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .services-route-visual .route-main-line { animation: none; }
+}
