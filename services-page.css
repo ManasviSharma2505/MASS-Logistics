@@ -496,3 +496,136 @@
 @media (prefers-reduced-motion: reduce) {
     .services-route-visual .tracking-marker .marker-halo { animation: none; }
 }
+
+
+/* Refined tracking-console composition — layered cards, map paths and restrained contrast */
+.services-hero {
+    background:
+        radial-gradient(ellipse at 78% 48%, rgba(62,91,119,.24), transparent 43%),
+        radial-gradient(ellipse at 94% 5%, rgba(38,63,91,.32), transparent 38%),
+        linear-gradient(112deg, #0C1C30 0%, #142B44 58%, #1A3450 100%);
+}
+.services-hero-inner { max-width: 700px; }
+.services-hero h1 { max-width: 690px; }
+.services-hero-copy { max-width: 610px; }
+.services-route-visual {
+    right: 2%;
+    width: min(51vw, 720px);
+    opacity: 1;
+}
+.services-route-visual::before {
+    content: "";
+    position: absolute;
+    inset: -5% -3%;
+    background: radial-gradient(ellipse at 58% 45%, rgba(74,111,143,.17), transparent 64%);
+    pointer-events: none;
+}
+.services-route-visual .route-texture path {
+    stroke: rgba(171,194,211,.12);
+}
+.services-route-visual .route-map-lines path {
+    stroke: rgba(167,190,207,.13);
+}
+.services-route-visual .tracking-rings circle {
+    stroke: rgba(177,201,219,.2);
+}
+.services-route-visual .tracking-marker path {
+    fill: rgba(176,201,220,.2);
+}
+.services-route-visual .route-main-line {
+    stroke: rgba(204,220,232,.78);
+    stroke-width: 2.4;
+}
+.services-route-visual .route-nodes circle:last-child {
+    fill: #B85F65;
+    stroke: rgba(184,95,101,.22);
+}
+.tracking-ui-panel {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 16px;
+    border: 1px solid rgba(190,211,227,.2);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(102,127,151,.28), rgba(49,73,98,.35));
+    box-shadow: 0 12px 32px rgba(2,11,22,.2), inset 0 1px 0 rgba(255,255,255,.07);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #E6EDF3;
+    white-space: nowrap;
+}
+.tracking-ui-panel strong {
+    display: block;
+    color: #F0F4F7;
+    font: 650 12px/1.35 'Manrope',sans-serif;
+    letter-spacing: -.1px;
+}
+.tracking-ui-panel small {
+    display: block;
+    margin-top: 5px;
+    color: #A9BBCB;
+    font: 600 8px/1.4 'DM Sans',sans-serif;
+    letter-spacing: 1px;
+}
+.tracking-ui-icon {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(190,211,227,.14);
+    border-radius: 9px;
+    background: rgba(198,216,229,.1);
+    color: #D5E2EB;
+    font-size: 21px;
+}
+.tracking-ui-overview { top: 9%; left: 15%; }
+.tracking-ui-load { top: 47%; left: 2%; }
+.tracking-ui-live { top: 66%; left: 23%; min-width: 310px; }
+.tracking-ui-delivery { top: 84%; left: 12%; }
+.tracking-ui-overview small i,
+.tracking-ui-live small i {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: #8FAFC4;
+    vertical-align: 1px;
+}
+.tracking-ui-live-copy { flex: 1; }
+.tracking-ui-live small { letter-spacing: 1.3px; }
+.tracking-ui-live small b {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #D3E0E9;
+}
+.tracking-ui-live em {
+    padding: 5px 7px;
+    border-radius: 4px;
+    background: rgba(195,213,227,.12);
+    color: #D8E4EC;
+    font: normal 600 8px 'DM Sans',sans-serif;
+}
+@media (max-width: 1100px) {
+    .services-hero-inner { max-width: 620px; }
+    .services-route-visual { right: -8%; width: 57vw; opacity: .82; }
+    .tracking-ui-panel { transform: scale(.88); transform-origin: left center; }
+}
+@media (max-width: 900px) {
+    .services-hero-inner { max-width: 680px; }
+    .services-route-visual { right: -12%; width: 66vw; opacity: .48; }
+    .tracking-ui-panel { opacity: .8; }
+}
+@media (max-width: 600px) {
+    .services-route-visual { right: -42%; top: 65%; width: 112vw; opacity: .28; }
+    .tracking-ui-panel { transform: scale(.72); }
+    .tracking-ui-live { min-width: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tracking-ui-panel { transition: none; }
+}
