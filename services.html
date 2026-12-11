@@ -42,23 +42,47 @@
         </div>
         <div class="services-route-visual" aria-hidden="true">
             <svg viewBox="0 0 640 460" role="presentation" focusable="false">
-                <g class="route-map-lines">
-                    <path d="M38 90 C125 122 118 190 210 205 S330 245 365 150 S485 80 590 118" />
-                    <path d="M25 310 C125 270 150 330 245 300 S365 245 420 320 S520 370 615 335" />
-                    <path d="M145 25 C180 110 245 105 270 175 S300 280 260 420" />
-                    <path d="M470 18 C420 95 455 165 510 205 S560 270 540 430" />
-                    <path d="M55 205 C150 180 190 125 285 130 S430 180 600 205" />
+                <defs>
+                    <pattern id="services-tech-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+                        <path d="M18 0H0V18" fill="none" stroke="rgba(190,210,224,.14)" stroke-width=".65"/>
+                    </pattern>
+                </defs>
+                <g class="route-texture">
+                    <path d="M340 0H640V190H340Z" fill="url(#services-tech-grid)" opacity=".55"/>
+                    <path d="M365 18L630 18M390 38L640 38M355 58L615 58M405 78L640 78M375 98L610 98M430 118L640 118" />
+                    <path d="M390 0L520 170M430 0L560 170M470 0L600 170M510 0L640 170M550 0L640 115" />
                 </g>
-                <path class="route-main-line" d="M75 355 C145 355 160 285 235 285 S330 330 385 245 S475 125 565 105" />
+                <g class="route-map-lines">
+                    <path d="M22 95 C120 120 135 185 220 190 S345 235 365 145 S490 65 615 115" />
+                    <path d="M15 330 C120 270 160 340 250 300 S370 250 430 330 S540 380 625 325" />
+                    <path d="M105 18 C170 105 230 100 270 175 S300 290 250 445" />
+                    <path d="M500 8 C420 90 455 170 520 205 S570 285 545 445" />
+                    <path d="M30 220 C145 175 205 125 295 135 S455 180 625 195" />
+                    <path d="M65 25C150 65 190 35 265 70S370 110 430 75" />
+                    <path d="M175 420C230 365 300 385 355 410S475 430 610 390" />
+                </g>
+                <g class="tracking-rings">
+                    <circle cx="455" cy="190" r="42"/>
+                    <circle cx="455" cy="190" r="76"/>
+                    <circle cx="455" cy="190" r="112"/>
+                    <circle cx="455" cy="190" r="150"/>
+                    <circle cx="455" cy="190" r="190"/>
+                </g>
+                <g class="tracking-marker" transform="translate(455 190)">
+                    <circle class="marker-halo" r="23"/>
+                    <path d="M0 -17C-10 -17 -18 -9 -18 1C-18 14 0 29 0 29S18 14 18 1C18 -9 10 -17 0 -17Z"/>
+                    <circle class="marker-core" cy="1" r="5"/>
+                </g>
+                <path class="route-main-line" d="M55 365 C135 365 165 300 230 300 S330 335 370 270 S405 220 455 190" />
                 <g class="route-nodes">
-                    <circle cx="75" cy="355" r="5" />
-                    <circle cx="235" cy="285" r="5" />
-                    <circle cx="385" cy="245" r="5" />
-                    <circle cx="565" cy="105" r="6" />
+                    <circle cx="55" cy="365" r="5"/>
+                    <circle cx="230" cy="300" r="5"/>
+                    <circle cx="370" cy="270" r="5"/>
                 </g>
                 <g class="route-minor-nodes">
-                    <circle cx="145" cy="160" r="3" /><circle cx="300" cy="130" r="3" />
-                    <circle cx="470" cy="320" r="3" /><circle cx="540" cy="205" r="3" />
+                    <circle cx="145" cy="155" r="3"/><circle cx="300" cy="130" r="3"/>
+                    <circle cx="545" cy="335" r="3"/><circle cx="575" cy="235" r="3"/>
+                    <circle cx="335" cy="45" r="2.5"/><circle cx="590" cy="80" r="2.5"/>
                 </g>
             </svg>
         </div>
