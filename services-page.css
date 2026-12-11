@@ -437,3 +437,62 @@
 @media (prefers-reduced-motion: reduce) {
     .services-route-visual .route-main-line { animation: none; }
 }
+
+
+/* Layered tracking-interface details in the Services hero */
+.services-hero::after {
+    width: 560px;
+    height: 560px;
+    right: 3%;
+    top: 18px;
+    border-color: rgba(190,210,224,.08);
+    box-shadow: 0 0 0 42px rgba(255,255,255,.018), 0 0 0 96px rgba(255,255,255,.014);
+}
+.services-route-visual { right: 3%; width: min(48vw, 700px); opacity: .9; }
+.services-route-visual .route-texture path {
+    fill: none;
+    stroke: rgba(188,207,220,.16);
+    stroke-width: .8;
+}
+.services-route-visual .route-map-lines path {
+    stroke: rgba(184,204,218,.16);
+    stroke-dasharray: 1.5 7;
+}
+.services-route-visual .tracking-rings circle {
+    fill: none;
+    stroke: rgba(185,207,221,.23);
+    stroke-width: 1;
+}
+.services-route-visual .tracking-rings circle:nth-child(2n) {
+    stroke: rgba(185,207,221,.13);
+    stroke-dasharray: 3 7;
+}
+.services-route-visual .tracking-marker path {
+    fill: rgba(175,194,209,.16);
+    stroke: rgba(207,222,232,.9);
+    stroke-width: 1.5;
+}
+.services-route-visual .tracking-marker .marker-halo {
+    fill: none;
+    stroke: rgba(207,222,232,.28);
+    stroke-width: 1;
+    animation: tracking-pulse 4.8s ease-out infinite;
+}
+.services-route-visual .tracking-marker .marker-core {
+    fill: #C8D7E1;
+    stroke: rgba(20,45,67,.8);
+    stroke-width: 2;
+}
+@keyframes tracking-pulse {
+    0% { r: 23px; opacity: .7; }
+    75%,100% { r: 36px; opacity: 0; }
+}
+@media (max-width: 900px) {
+    .services-route-visual { right: -8%; width: 62vw; opacity: .43; }
+}
+@media (max-width: 600px) {
+    .services-route-visual { right: -32%; top: 62%; width: 92vw; opacity: .2; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .services-route-visual .tracking-marker .marker-halo { animation: none; }
+}
