@@ -1,128 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get a Quote | MASS Dispatch</title>
-    <meta name="description" content="Tell MASS Dispatch about your fleet and dispatch support requirements. Our team will connect with you to discuss a suitable proposal.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="quote-page.css">
-</head>
-<body>
-<header class="navbar">
-    <a href="index.html" class="logo"><img src="logo.png" alt="MASS Dispatch"></a>
-    <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="services.html">Services</a>
-        <a href="services.html#proposed-fees">Pricing</a>
-        <a href="blog.html">Blogs</a>
-        <a href="contact.html" class="mobile-contact-link">Contact Us</a>
-    </nav>
-    <a href="contact.html" class="contact-btn">Contact Us <span>↗</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-    </button>
-</header>
-
-<main class="quote-page">
-    <section class="quote-opening" id="top">
-        <p class="quote-eyebrow">REQUEST A QUOTE <span>/</span> MASS DISPATCH</p>
-        <h1>Let's Talk About<br><span>Your Operation.</span></h1>
-        <p class="quote-opening-copy">Every carrier operates differently. Tell us about your business, the support you're looking for and what you need from your dispatch operation. Our team will connect with you directly to understand your requirements and discuss a suitable proposal.</p>
-        <div class="quote-opening-meta"><span>01 — YOUR REQUIREMENTS</span><span>02 — YOUR FLEET</span><span>03 — YOUR DETAILS</span></div>
-    </section>
-
-    <form class="quote-form" id="quoteForm">
-        <section class="quote-section" aria-labelledby="quote-services-heading">
-            <div class="quote-section-index"><span>01</span><span>START WITH THE SUPPORT YOU NEED</span></div>
-            <div class="quote-section-content">
-                <h2 id="quote-services-heading">What would you like support with?</h2>
-                <p class="quote-section-intro">Select one or more areas. If you're still working out what your operation needs, you can tell us that too.</p>
-                <div class="quote-service-options">
-                    <label class="quote-option"><input type="checkbox" name="services" value="Load Search & Booking"><span class="quote-option-mark"></span><span class="quote-option-copy"><strong>Load Search &amp; Booking</strong><small>Finding suitable loads and coordinating booking details.</small></span></label>
-                    <label class="quote-option"><input type="checkbox" name="services" value="Dispatch Coordination"><span class="quote-option-mark"></span><span class="quote-option-copy"><strong>Dispatch Coordination</strong><small>Appointments, instructions and communication around each load.</small></span></label>
-                    <label class="quote-option"><input type="checkbox" name="services" value="Client Service & Communication"><span class="quote-option-mark"></span><span class="quote-option-copy"><strong>Client Service &amp; Communication</strong><small>Ongoing communication and coordination around operational requirements.</small></span></label>
-                    <label class="quote-option"><input type="checkbox" name="services" value="Shipment Tracking & Updates"><span class="quote-option-mark"></span><span class="quote-option-copy"><strong>Shipment Tracking &amp; Updates</strong><small>Progress checks, milestone updates and delay communication.</small></span></label>
-                    <label class="quote-option"><input type="checkbox" name="services" value="Paperwork & Records"><span class="quote-option-mark"></span><span class="quote-option-copy"><strong>Paperwork &amp; Records</strong><small>Organising load documents and delivery paperwork.</small></span></label>
-                    <label class="quote-option"><input type="checkbox" name="services" value="POD, Bill Posting & Payment Follow-up"><span class="quote-option-mark"></span><span class="quote-option-copy"><strong>POD, Bill Posting &amp; Payment Follow-up</strong><small>Post-delivery documents, bill submission and status follow-up.</small></span></label>
-                    <label class="quote-option"><input type="checkbox" name="services" value="Breakdown Coordination"><span class="quote-option-mark"></span><span class="quote-option-copy"><strong>Breakdown Coordination</strong><small>Communication and follow-through when plans or delivery timing change.</small></span></label>
-                    <label class="quote-option quote-option-wide"><input type="checkbox" name="services" value="Complete Dispatch Support"><span class="quote-option-mark"></span><span class="quote-option-copy"><strong>Complete Dispatch Support</strong><small>Discuss a combination of services shaped around your operation.</small></span></label>
-                    <label class="quote-option quote-option-wide"><input type="checkbox" name="services" value="Not sure — help me decide"><span class="quote-option-mark"></span><span class="quote-option-copy"><strong>I'm not sure — help me decide</strong><small>We can talk through your current setup and identify where support may help.</small></span></label>
-                </div>
-                <div class="quote-field quote-field-full">
-                    <label for="serviceNotes">Anything specific you'd like us to know? <span>Optional</span></label>
-                    <textarea id="serviceNotes" name="serviceNotes" rows="3" placeholder="Share a little about the support you're looking for..."></textarea>
-                </div>
-            </div>
-        </section>
-
-        <section class="quote-section" aria-labelledby="quote-fleet-heading">
-            <div class="quote-section-index"><span>02</span><span>UNDERSTAND YOUR OPERATION</span></div>
-            <div class="quote-section-content">
-                <h2 id="quote-fleet-heading">Tell Us About Your Fleet.</h2>
-                <p class="quote-section-intro">A few details will help us understand the size and equipment of your operation.</p>
-                <div class="quote-fields-grid">
-                    <div class="quote-field">
-                        <label for="activeTrucks">Number of active trucks</label>
-                        <input id="activeTrucks" name="activeTrucks" type="number" min="1" placeholder="e.g. 12" required>
-                    </div>
-                    <fieldset class="quote-field quote-equipment-field">
-                        <legend>Equipment type</legend>
-                        <div class="quote-inline-options">
-                            <label><input type="checkbox" name="equipment" value="53-foot Dry Van"><span>53' Dry Van</span></label>
-                            <label><input type="checkbox" name="equipment" value="53-foot Reefer"><span>53' Reefer</span></label>
-                        </div>
-                    </fieldset>
-                    <div class="quote-field quote-field-full">
-                        <label for="dispatchSetup">How is your dispatch currently managed? <span>Optional</span></label>
-                        <select id="dispatchSetup" name="dispatchSetup">
-                            <option value="">Select an option</option>
-                            <option>In-house team</option>
-                            <option>External dispatch support</option>
-                            <option>Owner-managed</option>
-                            <option>Still setting up</option>
-                            <option>Prefer to discuss</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="quote-section" aria-labelledby="quote-contact-heading">
-            <div class="quote-section-index"><span>03</span><span>LET'S CONNECT</span></div>
-            <div class="quote-section-content">
-                <h2 id="quote-contact-heading">Who should our team speak with?</h2>
-                <p class="quote-section-intro">Share your contact and business details so the right person at MASS Dispatch can follow up with you.</p>
-                <div class="quote-fields-grid">
-                    <div class="quote-field"><label for="quoteName">Full name</label><input id="quoteName" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
-                    <div class="quote-field"><label for="quoteCompany">Company name</label><input id="quoteCompany" name="company" type="text" autocomplete="organization" placeholder="Your company" required></div>
-                    <div class="quote-field"><label for="quoteEmail">Email address</label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
-                    <div class="quote-field"><label for="quotePhone">Phone number</label><input id="quotePhone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required></div>
-                    <div class="quote-field quote-field-full"><label for="quoteLocation">Business location <span>Optional</span></label><input id="quoteLocation" name="location" type="text" placeholder="City, State"></div>
-                    <div class="quote-field quote-field-full"><label for="quoteMessage">Anything else we should know? <span>Optional</span></label><textarea id="quoteMessage" name="message" rows="4" placeholder="Tell us about your lanes, current requirements or anything you'd like to discuss..."></textarea></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="quote-submit-section">
-            <div><p class="quote-eyebrow">THE NEXT STEP</p><h2>Let's start with a conversation.</h2><p>Once quote requests are connected to our enquiry system, our team will be able to review your details and follow up with you directly.</p></div>
-            <button type="submit" class="quote-submit-button">Submit Quote Request <span>↗</span></button>
-            <p class="quote-form-note" id="quoteFormNote" role="status">Quote request submission is not connected yet. This form is ready for its submission integration before the website goes live.</p>
-        </section>
-    </form>
-</main>
-
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a Quote | MASS Dispatch</title>
+<meta name="description" content="Tell MASS Dispatch about your fleet and dispatch support requirements.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="quote-page.css"></head><body>
+<header class="navbar"><a href="index.html" class="logo"><img src="logo.png" alt="MASS Dispatch"></a>
+<nav class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="services.html#proposed-fees">Pricing</a><a href="blog.html">Blogs</a><a href="contact.html" class="mobile-contact-link">Contact Us</a></nav>
+<a href="contact.html" class="contact-btn">Contact Us <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
+<main class="quote-page quote-wizard-page" id="top"><div class="quote-wizard-shell">
+<div class="quote-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><strong>Get a Quote</strong></div>
+<form class="quote-wizard" id="quoteForm" novalidate><div class="quote-main-column">
+<nav class="quote-stepper" aria-label="Quote request progress">
+<div class="quote-stepper-item is-active" data-step-indicator="0"><span class="quote-step-number">01</span><span class="quote-step-copy"><small>Step 1</small><strong>Scope of Support</strong></span></div>
+<div class="quote-stepper-item" data-step-indicator="1"><span class="quote-step-number">02</span><span class="quote-step-copy"><small>Step 2</small><strong>Operational Profile</strong></span></div>
+<div class="quote-stepper-item" data-step-indicator="2"><span class="quote-step-number">03</span><span class="quote-step-copy"><small>Step 3</small><strong>Volume &amp; Contact</strong></span></div>
+<div class="quote-stepper-item" data-step-indicator="3"><span class="quote-step-number">04</span><span class="quote-step-copy"><small>Step 4</small><strong>Review &amp; Submit</strong></span></div></nav>
+<section class="quote-step-panel is-visible" data-step="0"><div class="quote-panel-heading"><p class="quote-panel-kicker">01 <span>— SCOPE OF SUPPORT</span></p><h1>What would you like support with?</h1><p>Select one or more areas of expertise. If you're still working out what your operation needs, you can tell us that too.</p></div>
+<div class="quote-service-options">
+<label class="quote-option "><input type="checkbox" name="services" value="Load Search & Booking"><span class="quote-option-mark"></span><span class="quote-service-icon" aria-hidden="true">⌕</span><span class="quote-option-copy"><strong>Load Search & Booking</strong><small>Finding suitable loads and coordinating booking details.</small></span></label><label class="quote-option "><input type="checkbox" name="services" value="Dispatch Coordination"><span class="quote-option-mark"></span><span class="quote-service-icon" aria-hidden="true">⇄</span><span class="quote-option-copy"><strong>Dispatch Coordination</strong><small>Appointments, instructions and communication around each load.</small></span></label><label class="quote-option "><input type="checkbox" name="services" value="Client Service & Communication"><span class="quote-option-mark"></span><span class="quote-service-icon" aria-hidden="true">▤</span><span class="quote-option-copy"><strong>Client Service & Communication</strong><small>Ongoing communication and coordination around operational requirements.</small></span></label><label class="quote-option "><input type="checkbox" name="services" value="Shipment Tracking & Updates"><span class="quote-option-mark"></span><span class="quote-service-icon" aria-hidden="true">⌖</span><span class="quote-option-copy"><strong>Shipment Tracking & Updates</strong><small>Progress checks, milestone updates and delay communication.</small></span></label><label class="quote-option "><input type="checkbox" name="services" value="Paperwork & Records"><span class="quote-option-mark"></span><span class="quote-service-icon" aria-hidden="true">▧</span><span class="quote-option-copy"><strong>Paperwork & Records</strong><small>Organising load documents and delivery paperwork.</small></span></label><label class="quote-option "><input type="checkbox" name="services" value="POD, Bill Posting & Payment Follow-up"><span class="quote-option-mark"></span><span class="quote-service-icon" aria-hidden="true">▤</span><span class="quote-option-copy"><strong>POD, Bill Posting & Payment Follow-up</strong><small>Post-delivery documents, bill submission and status follow-up.</small></span></label><label class="quote-option "><input type="checkbox" name="services" value="Breakdown Coordination"><span class="quote-option-mark"></span><span class="quote-service-icon" aria-hidden="true">⚙</span><span class="quote-option-copy"><strong>Breakdown Coordination</strong><small>Communication and follow-through when plans or delivery timing change.</small></span></label><label class="quote-option "><input type="checkbox" name="services" value="Complete Dispatch Support"><span class="quote-option-mark"></span><span class="quote-service-icon" aria-hidden="true">◎</span><span class="quote-option-copy"><strong>Complete Dispatch Support</strong><small>Discuss a combination of services shaped around your operation.</small></span></label><label class="quote-option quote-option-wide"><input type="checkbox" name="services" value="Not sure — help me decide"><span class="quote-option-mark"></span><span class="quote-service-icon" aria-hidden="true">?</span><span class="quote-option-copy"><strong>Not sure — help me decide</strong><small>We can talk through your current setup and identify where support may help.</small></span></label>
+</div><div class="quote-field quote-field-full quote-notes-field"><label for="serviceNotes">Anything specific you'd like us to know? <span>Optional</span></label><textarea id="serviceNotes" name="serviceNotes" rows="3" placeholder="Share specific challenges or operational goals..."></textarea></div></section>
+<section class="quote-step-panel" data-step="1" hidden><div class="quote-panel-heading"><p class="quote-panel-kicker">02 <span>— OPERATIONAL PROFILE</span></p><h1>Let's understand your fleet.</h1><p>A few operational details will help us understand your current setup and the dispatch support you're looking for.</p></div>
+<div class="quote-fields-grid"><div class="quote-field"><label for="activeTrucks">Number of active trucks <b>*</b></label><input id="activeTrucks" name="activeTrucks" type="number" min="1" placeholder="e.g. 12" required></div>
+<fieldset class="quote-field quote-equipment-field"><legend>Equipment type <b>*</b></legend><div class="quote-inline-options"><label><input type="checkbox" name="equipment" value="53-foot Dry Van"><span>53' Dry Van</span></label><label><input type="checkbox" name="equipment" value="53-foot Reefer"><span>53' Reefer</span></label></div></fieldset>
+<div class="quote-field quote-field-full"><label for="dispatchSetup">How is your dispatch currently managed?</label><select id="dispatchSetup" name="dispatchSetup"><option value="">Select an option</option><option>In-house team</option><option>External dispatch support</option><option>Owner-managed</option><option>Still setting up</option><option>Prefer to discuss</option></select></div>
+<div class="quote-field quote-field-full"><label for="operationalNotes">Any additional operational requirements? <span>Optional</span></label><textarea id="operationalNotes" name="operationalNotes" rows="4" placeholder="Preferred lanes, working hours, or specific coordination needs..."></textarea></div></div></section>
+<section class="quote-step-panel" data-step="2" hidden><div class="quote-panel-heading"><p class="quote-panel-kicker">03 <span>— VOLUME &amp; CONTACT</span></p><h1>Who should our team speak with?</h1><p>Share your business and contact details so the right person at MASS Dispatch can follow up with you.</p></div>
+<div class="quote-fields-grid">
+<div class="quote-field"><label for="quoteName">Full name <b>*</b></label><input id="quoteName" name="name" autocomplete="name" placeholder="Your name" required></div>
+<div class="quote-field"><label for="quoteCompany">Company name <b>*</b></label><input id="quoteCompany" name="company" autocomplete="organization" placeholder="Your company" required></div>
+<div class="quote-field"><label for="quoteEmail">Email address <b>*</b></label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+<div class="quote-field"><label for="quotePhone">Phone number <b>*</b></label><input id="quotePhone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required></div>
+<div class="quote-field quote-field-full"><label for="quoteLocation">Business location <span>Optional</span></label><input id="quoteLocation" name="location" placeholder="City, State"></div>
+<div class="quote-field quote-field-full"><label for="quoteMessage">Anything else we should know? <span>Optional</span></label><textarea id="quoteMessage" name="message" rows="4" placeholder="Tell us about your lanes, current requirements or anything you'd like to discuss..."></textarea></div></div></section>
+<section class="quote-step-panel" data-step="3" hidden><div class="quote-panel-heading"><p class="quote-panel-kicker">04 <span>— REVIEW &amp; SUBMIT</span></p><h1>Review your request.</h1><p>Check the details below. You can go back to any step to make a change.</p></div><div class="quote-review-list" id="quoteReviewList"></div>
+<div class="quote-review-note"><strong>What happens next?</strong><p>Once your request is connected to our enquiry system, the MASS Dispatch team will be able to review your requirements and follow up directly.</p></div>
+<p class="quote-form-note" id="quoteFormNote" role="status">Submission is not connected yet. Your details will not be sent from this page.</p></section>
+<div class="quote-wizard-controls"><button type="button" class="quote-back-button" id="quoteBack" disabled>← <span>Back</span></button><span class="quote-progress-caption" id="quoteProgressCaption">Step 1 of 4</span><button type="button" class="quote-continue-button" id="quoteContinue">Continue to Step 2 <span>→</span></button><button type="submit" class="quote-continue-button" id="quoteSubmit" hidden>Submit Quote Request <span>↗</span></button></div>
+</div>
+<aside class="quote-overview"><div class="quote-overview-top"><span class="quote-overview-icon">M</span><div><strong>MASS Dispatch</strong><small>Carrier Support</small></div></div><h2>Dispatch Support Overview</h2><p class="quote-overview-question">Why work with MASS Dispatch?</p><ul><li>Dedicated dispatch coordination</li><li>24/7 dispatch support</li><li>Dry Van &amp; Reefer operations</li><li>Support across the load journey</li></ul><div class="quote-overview-divider"></div><p class="quote-overview-foot">A clear picture of your operation helps us understand the support you need.</p><a href="services.html">Explore our services <span>↗</span></a></aside></form></div></main>
 <footer class="quote-footer"><p>© 2026 MASS Dispatch. All rights reserved.</p><a href="#top">Back to top ↑</a></footer>
-<script src="script.js"></script>
-<script>
-document.getElementById("quoteForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-    document.getElementById("quoteFormNote").textContent = "Your details have not been sent yet. Quote request submission will be enabled once the website's enquiry system is connected.";
-});
-</script>
-</body>
-</html>
+<script src="script.js"></script><script>
+(() => {
+const form=document.getElementById("quoteForm"),panels=[...document.querySelectorAll(".quote-step-panel")],indicators=[...document.querySelectorAll("[data-step-indicator]")],back=document.getElementById("quoteBack"),next=document.getElementById("quoteContinue"),submit=document.getElementById("quoteSubmit"),caption=document.getElementById("quoteProgressCaption"),review=document.getElementById("quoteReviewList");let step=0;
+function showStep(n){step=n;panels.forEach((p,i)=>{p.hidden=i!==n;p.classList.toggle("is-visible",i===n)});indicators.forEach((el,i)=>{el.classList.toggle("is-active",i===n);el.classList.toggle("is-complete",i<n);if(i===n)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});back.disabled=n===0;next.hidden=n===3;submit.hidden=n!==3;caption.textContent="Step "+(n+1)+" of 4";next.innerHTML=n===2?'Review Your Request <span>→</span>':'Continue to Step '+(n+2)+' <span>→</span>';if(n===3)buildReview();document.querySelector(".quote-wizard-shell").scrollIntoView({behavior:"smooth",block:"start"})}
+function validate(){for(const field of panels[step].querySelectorAll("input[required]")){if(!field.checkValidity()){field.reportValidity();return false}}if(step===0&&!form.querySelector('[name="services"]:checked')){alert("Please select at least one area of support, or choose the option to discuss your requirements.");return false}if(step===1&&!form.querySelector('[name="equipment"]:checked')){alert("Please select your equipment type.");return false}return true}
+function get(name){const checked=[...form.querySelectorAll('[name="'+name+'"]:checked')].map(x=>x.value);if(checked.length)return checked.join(", ");const el=form.elements[name];return el&&el.value?el.value:"Not provided"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function buildReview(){const groups=[["Scope of support",[["Selected services",get("services")],["Additional notes",get("serviceNotes")]]],["Operational profile",[["Active trucks",get("activeTrucks")],["Equipment",get("equipment")],["Current dispatch setup",get("dispatchSetup")],["Operational requirements",get("operationalNotes")]]],["Contact details",[["Name",get("name")],["Company",get("company")],["Email",get("email")],["Phone",get("phone")],["Location",get("location")],["Additional message",get("message")]]]];review.innerHTML=groups.map(g=>'<section class="quote-review-group"><h3>'+g[0]+'</h3>'+g[1].map(r=>'<div class="quote-review-row"><span>'+r[0]+'</span><strong>'+esc(r[1])+'</strong></div>').join("")+'</section>').join("")}
+next.addEventListener("click",()=>{if(validate())showStep(Math.min(step+1,3))});back.addEventListener("click",()=>showStep(Math.max(step-1,0)));form.addEventListener("submit",e=>{e.preventDefault();document.getElementById("quoteFormNote").textContent="Your request has not been sent. The enquiry system must be connected before this form can accept submissions."});showStep(0)
+})();
+</script></body></html>
