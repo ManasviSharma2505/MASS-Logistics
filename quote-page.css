@@ -479,3 +479,50 @@
 @media(max-width:1000px){.quote-wizard{grid-template-columns:minmax(0,1fr) 220px;gap:20px}.quote-wizard-shell{padding-left:4%;padding-right:4%}.quote-stepper{gap:8px}.quote-stepper-item{gap:7px}.quote-step-number{flex-basis:30px;width:30px;height:30px}}
 @media(max-width:760px){.quote-wizard-shell{padding:0 6% 45px}.quote-wizard{grid-template-columns:1fr;gap:22px;padding-top:20px}.quote-stepper{gap:5px;margin-bottom:26px}.quote-stepper-item{flex-direction:column;align-items:flex-start;gap:5px}.quote-step-number{flex-basis:29px;width:29px;height:29px}.quote-step-copy strong{font-size:9px;white-space:normal}.quote-step-copy small{font-size:8px}.quote-panel-heading h1{font-size:27px}.quote-service-options,.quote-fields-grid{grid-template-columns:1fr}.quote-option-wide,.quote-field-full{grid-column:auto}.quote-overview{position:static}.quote-wizard-controls{gap:10px;padding-left:0;padding-right:0}.quote-progress-caption{font-size:8px}.quote-continue-button{gap:8px;padding:12px 11px;font-size:10px}.quote-review-row{grid-template-columns:1fr;gap:3px}}
 @media(prefers-reduced-motion:reduce){.quote-step-number,.quote-option,.quote-field input,.quote-field select,.quote-field textarea,.quote-continue-button{transition:none}}
+
+
+/* Typography accessibility pass: improve readability across the quote wizard */
+.quote-breadcrumb { font-size: 13px; }
+.quote-step-copy small { font-size: 11px; }
+.quote-step-copy strong { font-size: 13px; }
+.quote-step-number { font-size: 13px; }
+.quote-panel-kicker { font-size: 11px; }
+.quote-panel-heading h1 { font-size: clamp(30px,3.2vw,39px); letter-spacing: -.8px; }
+.quote-panel-heading>p:last-child { font-size: 14px; line-height: 1.75; }
+.quote-option { min-height: 88px; padding: 16px 15px; }
+.quote-option-copy strong { font-size: 14px; line-height: 1.4; }
+.quote-option-copy small { font-size: 12px; line-height: 1.55; }
+.quote-service-icon { flex-basis: 39px; width: 39px; height: 39px; font-size: 25px; }
+.quote-field>label,.quote-field legend { font-size: 14px; }
+.quote-field label span { font-size: 12px; }
+.quote-field input,.quote-field select,.quote-field textarea { min-height: 49px; font-size: 14px; padding: 13px 14px; }
+.quote-field textarea { min-height: 110px; }
+.quote-inline-options label { font-size: 13px; min-height: 46px; }
+.quote-overview-top strong { font-size: 14px; }
+.quote-overview-top small { font-size: 11px; }
+.quote-overview h2 { font-size: 17px; }
+.quote-overview-question { font-size: 12px; }
+.quote-overview ul { font-size: 12px; line-height: 1.6; }
+.quote-overview-foot { font-size: 12px; }
+.quote-overview>a { font-size: 12px; }
+.quote-back-button { font-size: 13px; }
+.quote-progress-caption { font-size: 11px; }
+.quote-continue-button { font-size: 13px; padding: 13px 18px; }
+.quote-review-group h3 { font-size: 14px; }
+.quote-review-row { font-size: 12px; line-height: 1.6; }
+.quote-review-note strong { font-size: 13px; }
+.quote-review-note p,.quote-form-note { font-size: 12px; }
+@media(max-width:760px) {
+ .quote-step-copy strong { font-size: 11px; }
+ .quote-step-copy small { font-size: 10px; }
+ .quote-panel-heading h1 { font-size: 29px; }
+ .quote-panel-heading>p:last-child { font-size: 13px; }
+ .quote-option-copy strong { font-size: 14px; }
+ .quote-option-copy small { font-size: 12px; }
+ .quote-field>label,.quote-field legend { font-size: 13px; }
+ .quote-field input,.quote-field select,.quote-field textarea { font-size: 16px; }
+ .quote-overview h2 { font-size: 16px; }
+ .quote-overview ul,.quote-overview-foot { font-size: 12px; }
+ .quote-progress-caption { font-size: 10px; }
+ .quote-continue-button { font-size: 12px; }
+}
