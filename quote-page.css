@@ -158,3 +158,266 @@
 @media (prefers-reduced-motion: reduce) {
     .quote-option,.quote-option-mark,.quote-field input,.quote-field select,.quote-field textarea,.quote-submit-button { transition: none; }
 }
+
+
+/* --- Refined quote experience: confident blue, structured and professional --- */
+.quote-page {
+    --quote-blue: #2459D6;
+    --quote-blue-deep: #1746B5;
+    --quote-ink: #142D43;
+    --quote-muted: #637789;
+    background: #F5F7FA;
+    color: var(--quote-ink);
+}
+.quote-opening {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(86px, 10vw, 142px) 9% 54px;
+    background:
+        radial-gradient(ellipse at 83% 18%, rgba(49,105,230,.32), transparent 34%),
+        linear-gradient(118deg, #102A43 0%, #163C62 56%, #1B4B82 100%);
+    color: #fff;
+}
+.quote-opening::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 46%;
+    opacity: .22;
+    background-image:
+        linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(90deg, transparent, #000 35%, #000);
+}
+.quote-opening::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 440px;
+    height: 440px;
+    right: -115px;
+    top: 65px;
+    border: 1px solid rgba(116,161,255,.25);
+    border-radius: 50%;
+    box-shadow: 0 0 0 44px rgba(116,161,255,.045), 0 0 0 90px rgba(116,161,255,.035);
+}
+.quote-eyebrow {
+    color: #AFC8FF;
+    font-size: 10px;
+    letter-spacing: 2.7px;
+}
+.quote-eyebrow span { color: #6F9BFF; }
+.quote-opening h1 {
+    position: relative;
+    max-width: 900px;
+    margin: 27px 0 24px;
+    color: #fff;
+    font-size: clamp(48px, 7.3vw, 88px);
+    letter-spacing: -3.6px;
+    line-height: 1.04;
+}
+.quote-opening h1 span {
+    color: #79A5FF;
+}
+.quote-opening-copy {
+    position: relative;
+    max-width: 670px;
+    color: rgba(237,244,255,.78);
+    font-size: 15px;
+    line-height: 1.9;
+}
+.quote-opening-meta {
+    position: relative;
+    margin-top: 62px;
+    border-top-color: rgba(220,234,255,.2);
+    color: #B6C9E0;
+    gap: 18px 48px;
+}
+.quote-form {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 9%;
+}
+.quote-section {
+    grid-template-columns: minmax(175px,.38fr) minmax(0,1.62fr);
+    gap: clamp(34px,6vw,88px);
+    padding: 82px 0 88px;
+    border-bottom: 1px solid #DCE4ED;
+}
+.quote-section-index {
+    position: relative;
+    padding-top: 4px;
+}
+.quote-section-index span:first-child {
+    color: var(--quote-blue);
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+.quote-section-index span:last-child {
+    max-width: 155px;
+    color: #8293A4;
+    letter-spacing: 1.45px;
+}
+.quote-section-content h2,.quote-submit-section h2 {
+    font-size: clamp(29px,3.2vw,43px);
+    letter-spacing: -1.35px;
+}
+.quote-section-intro {
+    max-width: 680px;
+    margin: 15px 0 34px;
+    color: #6A7D8F;
+    font-size: 14px;
+}
+.quote-service-options {
+    gap: 12px 14px;
+}
+.quote-option {
+    position: relative;
+    min-height: 104px;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 21px 19px;
+    border: 1px solid #E0E7F0;
+    border-radius: 5px;
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 3px 14px rgba(24,52,82,.025);
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.quote-option:hover {
+    border-color: #A9BFF0;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(36,89,214,.07);
+    transform: translateY(-1px);
+}
+.quote-option input:checked ~ .quote-option-copy strong { color: var(--quote-blue-deep); }
+.quote-option:has(input:checked) {
+    border-color: #6F96F0;
+    background: #F0F5FF;
+    box-shadow: inset 3px 0 0 var(--quote-blue), 0 5px 18px rgba(36,89,214,.07);
+}
+.quote-option-mark {
+    flex-basis: 19px;
+    width: 19px;
+    height: 19px;
+    margin-top: 1px;
+    border-radius: 4px;
+    border-color: #AAB9CC;
+}
+.quote-option input:checked + .quote-option-mark {
+    background: var(--quote-blue);
+    border-color: var(--quote-blue);
+}
+.quote-option input:focus-visible + .quote-option-mark {
+    outline-color: #6D95F0;
+}
+.quote-option-copy strong {
+    color: #20384F;
+    font-size: 13px;
+}
+.quote-option-copy small {
+    color: #74869A;
+    font-size: 11px;
+    line-height: 1.65;
+}
+.quote-field > label,.quote-field legend {
+    color: #2A4055;
+    font-size: 12px;
+}
+.quote-field input,.quote-field select,.quote-field textarea {
+    min-height: 51px;
+    border: 1px solid #D7E0EA;
+    border-radius: 4px;
+    background: #fff;
+    color: #243B52;
+}
+.quote-field input::placeholder,.quote-field textarea::placeholder { color: #A0ADBA; }
+.quote-field input:focus,.quote-field select:focus,.quote-field textarea:focus {
+    border-color: var(--quote-blue);
+    box-shadow: 0 0 0 3px rgba(36,89,214,.10);
+}
+.quote-inline-options label {
+    border: 1px solid #D7E0EA;
+    border-radius: 4px;
+    background: #fff;
+    transition: border-color .2s ease, background .2s ease;
+}
+.quote-inline-options label:has(input:checked) {
+    border-color: #7D9CEB;
+    background: #EFF4FF;
+    color: #1746B5;
+}
+.quote-inline-options input { accent-color: var(--quote-blue); }
+.quote-submit-section {
+    position: relative;
+    overflow: hidden;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 22px 42px;
+    margin: 62px 0 78px;
+    padding: clamp(36px,5vw,58px);
+    border-radius: 7px;
+    background:
+        radial-gradient(circle at 90% 0%, rgba(125,165,255,.28), transparent 34%),
+        linear-gradient(115deg, #163D78, #2459D6 72%, #2D67E6);
+    box-shadow: 0 16px 38px rgba(27,68,143,.14);
+}
+.quote-submit-section::after {
+    content: "";
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    right: 15%;
+    bottom: -235px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 30px rgba(255,255,255,.045), 0 0 0 62px rgba(255,255,255,.035);
+    pointer-events: none;
+}
+.quote-submit-section .quote-eyebrow { color: #C5D7FF; }
+.quote-submit-section h2 { color: #fff; }
+.quote-submit-section > div > p:last-child {
+    max-width: 650px;
+    color: rgba(239,245,255,.78);
+}
+.quote-submit-button {
+    position: relative;
+    z-index: 1;
+    justify-content: center;
+    padding: 18px 23px;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 4px;
+    background: #fff;
+    color: #194BAF;
+    box-shadow: 0 6px 18px rgba(10,35,83,.12);
+}
+.quote-submit-button:hover {
+    background: #EAF0FF;
+    color: #123B91;
+    transform: translateY(-2px);
+}
+.quote-form-note {
+    position: relative;
+    z-index: 1;
+    color: rgba(239,245,255,.72);
+}
+.quote-footer {
+    border-top-color: #DCE4ED;
+    background: #EDF2F7;
+    color: #687D90;
+}
+.quote-footer a { color: #2459D6; }
+@media (max-width: 760px) {
+    .quote-opening { padding: 76px 7% 42px; }
+    .quote-opening h1 { letter-spacing: -2px; }
+    .quote-opening::before { left: 18%; }
+    .quote-form { padding: 0 7%; }
+    .quote-section { grid-template-columns: 1fr; gap: 20px; padding: 58px 0 62px; }
+    .quote-section-index span:first-child { font-size: 31px; }
+    .quote-option { min-height: auto; padding: 18px 15px; }
+    .quote-submit-section { margin: 42px 0 56px; padding: 32px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .quote-option,.quote-option-mark,.quote-field input,.quote-field select,.quote-field textarea,.quote-submit-button { transition: none; }
+}
