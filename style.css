@@ -124,7 +124,7 @@ a {
 
     padding: 14px 22px;
 
-    background: var(--navy);
+    background: #2459D6;
     color: var(--white);
 
     font-size: 13px;
@@ -144,7 +144,7 @@ a {
 }
 
 .contact-btn:hover {
-    background: var(--blue);
+    background: #1D4FC2;
     transform: translateY(-2px);
     box-shadow: 0 5px 14px rgba(20, 45, 67, 0.14);
 }
@@ -153,6 +153,8 @@ a {
     transform: translate(2px, -2px);
 }
 
+
+.mobile-quote-link { display: none; }
 
 /* ========================================
    6. HAMBURGER MENU
@@ -404,9 +406,7 @@ a {
         border-bottom: 1px solid var(--light-grey);
     }
     
-    .nav-links .mobile-contact-link {
-    display: block;
-}
+    .nav-links .mobile-quote-link { display: block; color: #2459D6; font-weight: 700; }
 
     /* Hide desktop contact button */
 
