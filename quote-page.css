@@ -1,0 +1,160 @@
+/* MASS Dispatch — dedicated Get a Quote page */
+.quote-page { background: #F7F8F7; color: #142D43; }
+.quote-opening {
+    padding: clamp(76px, 10vw, 138px) 9% 58px;
+    background: linear-gradient(180deg, #F7F8F7 0%, #F0F3F4 100%);
+}
+.quote-eyebrow {
+    color: #607991;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+.quote-eyebrow span { padding: 0 8px; color: #A65B5B; }
+.quote-opening h1 {
+    max-width: 900px;
+    margin: 26px 0 24px;
+    font: 800 clamp(44px, 7vw, 82px)/1.08 'Manrope',sans-serif;
+    letter-spacing: -3px;
+}
+.quote-opening h1 span { color: #607991; }
+.quote-opening-copy {
+    max-width: 760px;
+    color: #536574;
+    font-size: 16px;
+    line-height: 1.9;
+}
+.quote-opening-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 42px;
+    margin-top: 58px;
+    padding-top: 22px;
+    border-top: 1px solid #D5DEE3;
+    color: #7A8B97;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+.quote-form { padding: 0 9%; }
+.quote-section {
+    display: grid;
+    grid-template-columns: minmax(190px, .42fr) minmax(0, 1.58fr);
+    gap: clamp(34px, 7vw, 100px);
+    padding: 76px 0 82px;
+    border-bottom: 1px solid #D9E0E4;
+}
+.quote-section-index { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.quote-section-index span:first-child { color: #607991; font: 600 34px 'Manrope',sans-serif; }
+.quote-section-index span:last-child { color: #82919B; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; line-height: 1.7; }
+.quote-section-content h2,.quote-submit-section h2 {
+    color: #142D43;
+    font: 700 clamp(27px, 3.4vw, 42px)/1.2 'Manrope',sans-serif;
+    letter-spacing: -.9px;
+}
+.quote-section-intro { max-width: 720px; margin: 16px 0 32px; color: #667987; font-size: 14px; line-height: 1.8; }
+.quote-service-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 34px; }
+.quote-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    min-width: 0;
+    padding: 20px 0;
+    border-bottom: 1px solid #E0E6E9;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+.quote-option:hover { border-color: #9FB1BE; }
+.quote-option input { position: absolute; opacity: 0; pointer-events: none; }
+.quote-option-mark {
+    position: relative;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    border: 1px solid #AAB8C1;
+    background: #fff;
+    transition: background .2s ease, border-color .2s ease;
+}
+.quote-option input:checked + .quote-option-mark { background: #142D43; border-color: #142D43; }
+.quote-option input:checked + .quote-option-mark::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.quote-option input:focus-visible + .quote-option-mark { outline: 2px solid #607991; outline-offset: 3px; }
+.quote-option-copy { display: flex; flex-direction: column; gap: 6px; }
+.quote-option-copy strong { color: #263746; font-size: 13px; font-weight: 700; }
+.quote-option-copy small { color: #788995; font-size: 11px; line-height: 1.65; }
+.quote-option-wide { grid-column: 1 / -1; }
+.quote-fields-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 28px; }
+.quote-field { display: flex; flex-direction: column; gap: 10px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.quote-field-full { grid-column: 1 / -1; }
+.quote-field > label,.quote-field legend { color: #263746; font-size: 12px; font-weight: 700; }
+.quote-field > label span { margin-left: 5px; color: #8A98A2; font-size: 10px; font-weight: 400; }
+.quote-field input,.quote-field select,.quote-field textarea {
+    width: 100%;
+    min-height: 49px;
+    padding: 14px 15px;
+    border: 1px solid #D5DEE3;
+    border-radius: 2px;
+    background: #FBFCFC;
+    color: #263746;
+    font: 13px 'DM Sans',sans-serif;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.quote-field textarea { min-height: 105px; resize: vertical; }
+.quote-field input:focus,.quote-field select:focus,.quote-field textarea:focus { border-color: #607991; background: #fff; box-shadow: 0 0 0 3px rgba(96,121,145,.10); }
+.quote-inline-options { display: flex; flex-wrap: wrap; gap: 12px; }
+.quote-inline-options label { display: inline-flex; align-items: center; gap: 9px; padding: 12px 15px; border: 1px solid #D5DEE3; background: #FBFCFC; color: #536574; font-size: 12px; cursor: pointer; }
+.quote-inline-options input { accent-color: #142D43; min-height: auto; width: auto; }
+.quote-submit-section {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    gap: 22px 40px;
+    padding: 76px 0 86px;
+}
+.quote-submit-section > div { max-width: 720px; }
+.quote-submit-section h2 { margin: 15px 0; }
+.quote-submit-section > div > p:last-child { color: #667987; font-size: 14px; line-height: 1.8; }
+.quote-submit-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding: 17px 23px;
+    border: 0;
+    background: #142D43;
+    color: #fff;
+    font: 700 13px 'DM Sans',sans-serif;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.quote-submit-button:hover { background: #294A62; transform: translateY(-2px); }
+.quote-form-note { grid-column: 1 / -1; color: #8A6870; font-size: 11px; line-height: 1.7; }
+.quote-footer { display: flex; justify-content: space-between; gap: 20px; padding: 24px 9%; border-top: 1px solid #D9E0E4; background: #EEF2F3; color: #657784; font-size: 11px; }
+.quote-footer a { color: #142D43; }
+@media (max-width: 760px) {
+    .quote-opening { padding: 72px 7% 42px; }
+    .quote-opening h1 { letter-spacing: -1.8px; }
+    .quote-opening-meta { margin-top: 40px; gap: 14px 22px; }
+    .quote-form { padding: 0 7%; }
+    .quote-section { grid-template-columns: 1fr; gap: 22px; padding: 54px 0 60px; }
+    .quote-section-index { flex-direction: row; align-items: center; }
+    .quote-section-index span:first-child { font-size: 27px; }
+    .quote-service-options,.quote-fields-grid { grid-template-columns: 1fr; }
+    .quote-option-wide,.quote-field-full { grid-column: auto; }
+    .quote-submit-section { grid-template-columns: 1fr; padding: 58px 0 66px; }
+    .quote-submit-button { justify-content: center; }
+    .quote-footer { padding: 22px 7%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .quote-option,.quote-option-mark,.quote-field input,.quote-field select,.quote-field textarea,.quote-submit-button { transition: none; }
+}
