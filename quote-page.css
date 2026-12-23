@@ -542,3 +542,10 @@ body:has(.quote-wizard-page) .contact-btn:hover {
         color: #142D43;
     }
 }
+
+/* Keep the contact requirement clear without making both channels mandatory */
+.quote-contact-hint {
+    color: #8292A2;
+    font-size: 11px;
+    line-height: 1.5;
+}
