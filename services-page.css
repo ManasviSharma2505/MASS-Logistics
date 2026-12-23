@@ -659,3 +659,24 @@
     margin-top: -24px;
     border-top: 0;
 }
+
+
+/* Keep the breathing room after service 06 inside its light-grey panel */
+.service-detail-list .service-detail:last-child {
+    padding-bottom: 38px;
+    margin-bottom: 0;
+}
+.service-detail-list {
+    padding-bottom: 0;
+}
+.service-detail-list + .service-flow {
+    padding-top: 58px;
+}
+@media (max-width: 600px) {
+    .service-detail-list .service-detail:last-child {
+        padding-bottom: 30px;
+    }
+    .service-detail-list + .service-flow {
+        padding-top: 42px;
+    }
+}
