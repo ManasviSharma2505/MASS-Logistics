@@ -26,12 +26,12 @@
 <p>Just a few details to help us understand your requirements. Our team will get in touch to discuss the right dispatch support for your fleet.</p>
 </div>
 <div class="quote-fields-grid">
-<div class="quote-field"><label for="quoteName">Full name <b>*</b></label><input id="quoteName" name="name" autocomplete="name" placeholder="Your name" required></div>
-<div class="quote-field"><label for="quoteEmail">Email address <span>Optional</span></label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com"><small class="quote-contact-hint">Provide an email address or phone number.</small></div>
-<div class="quote-field"><label for="quotePhone">Phone number <span>Optional</span></label><input id="quotePhone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number"></div>
+<div class="quote-field"><label for="quoteName">Full name <b>*</b></label><input id="quoteName" name="name" type="text" autocomplete="name" placeholder="Your name" minlength="2" maxlength="80" required></div>
+<div class="quote-field"><label for="quoteEmail">Email address <span>Optional</span></label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254"><small class="quote-contact-hint">Provide an email address or phone number.</small></div>
+<div class="quote-field"><label for="quotePhone">Phone number <span>Optional</span></label><input id="quotePhone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" inputmode="tel" maxlength="25"></div>
 <div class="quote-field"><label for="activeTrucks">Number of trucks <b>*</b></label><select id="activeTrucks" name="activeTrucks" required><option value="">Select fleet size</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></div>
 <div class="quote-field quote-field-full"><label for="quoteService">Service required <b>*</b></label><select id="quoteService" name="service" required><option value="">Select the support you need</option><option>Dry Van Dispatch</option><option>Reefer Dispatch</option><option>Dedicated Dispatch Support</option><option>Complete Dispatch Support</option><option>Not sure — help me decide</option><option>Other</option></select></div>
-<div class="quote-field quote-field-full"><label for="quoteMessage">Anything else we should know? <span>Optional</span></label><textarea id="quoteMessage" name="message" rows="4" placeholder="Share any specific requirements or questions..."></textarea></div>
+<div class="quote-field quote-field-full"><label for="quoteMessage">Anything else we should know? <span>Optional</span></label><textarea id="quoteMessage" name="message" rows="4" maxlength="1000" placeholder="Share any specific requirements or questions..."></textarea></div>
 </div>
 <div class="quote-wizard-controls"><span class="quote-progress-caption">* Required fields</span><button type="submit" class="quote-continue-button" id="quoteSubmit">Send Quote Request <span>↗</span></button></div>
 <p class="quote-form-note" id="quoteFormNote" role="status">Submission is not connected yet. Your details will not be sent from this page.</p>
@@ -41,15 +41,63 @@
 <footer class="quote-footer"><p>© 2026 MASS Dispatch. All rights reserved.</p><a href="#top">Back to top ↑</a></footer>
 <script src="script.js"></script><script>
 (() => {
-const form = document.getElementById("quoteForm");
-form.addEventListener("submit", event => {
-  event.preventDefault();
+  const form = document.getElementById("quoteForm");
+  const name = document.getElementById("quoteName");
   const email = document.getElementById("quoteEmail");
   const phone = document.getElementById("quotePhone");
-  const hasContact = email.value.trim() || phone.value.trim();
-  email.setCustomValidity(hasContact ? "" : "Please enter an email address or phone number so we can contact you.");
-  if (!form.reportValidity()) return;
-  document.getElementById("quoteFormNote").textContent = "Your request has not been sent yet. Our enquiry system needs to be connected before this form can accept submissions.";
-});
+  const message = document.getElementById("quoteMessage");
+  const note = document.getElementById("quoteFormNote");
+
+  function validateName() {
+    const value = name.value.trim();
+    if (!value) {
+      name.setCustomValidity("Please enter your full name.");
+    } else if (value.length < 2) {
+      name.setCustomValidity("Your name must contain at least 2 characters.");
+    } else if (value.length > 80) {
+      name.setCustomValidity("Your name cannot be longer than 80 characters.");
+    } else if (!/^[\p{L}\p{M}][\p{L}\p{M}'’.-]*(?:[ ][\p{L}\p{M}'’.-]+)*$/u.test(value)) {
+      name.setCustomValidity("Please use letters, spaces, apostrophes, periods or hyphens only.");
+    } else {
+      name.setCustomValidity("");
+    }
+  }
+
+  function validateContact() {
+    const emailValue = email.value.trim();
+    const phoneValue = phone.value.trim();
+    const digits = phoneValue.replace(/\D/g, "");
+    phone.setCustomValidity("");
+
+    if (!emailValue && !phoneValue) {
+      phone.setCustomValidity("Please provide an email address or phone number so we can contact you.");
+    } else if (phoneValue && !/^[+0-9().\s-]+$/.test(phoneValue)) {
+      phone.setCustomValidity("Please enter a valid phone number using digits and standard phone symbols only.");
+    } else if (phoneValue && (digits.length < 7 || digits.length > 15)) {
+      phone.setCustomValidity("Your phone number must contain between 7 and 15 digits.");
+    }
+
+    if (emailValue.length > 254) {
+      email.setCustomValidity("Your email address cannot be longer than 254 characters.");
+    } else {
+      email.setCustomValidity("");
+    }
+  }
+
+  name.addEventListener("input", validateName);
+  email.addEventListener("input", validateContact);
+  phone.addEventListener("input", validateContact);
+  message.addEventListener("input", () => {
+    message.setCustomValidity(message.value.length > 1000 ? "Please keep your message within 1,000 characters." : "");
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    validateName();
+    validateContact();
+    message.setCustomValidity(message.value.length > 1000 ? "Please keep your message within 1,000 characters." : "");
+    if (!form.reportValidity()) return;
+    note.textContent = "Your request has not been sent yet. Our enquiry system needs to be connected before this form can accept submissions.";
+  });
 })();
 </script></body></html>
