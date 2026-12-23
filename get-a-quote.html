@@ -27,7 +27,7 @@
 </div>
 <div class="quote-fields-grid">
 <div class="quote-field"><label for="quoteName">Full name <b>*</b></label><input id="quoteName" name="name" type="text" autocomplete="name" placeholder="Your name" minlength="2" maxlength="80" required></div>
-<div class="quote-field"><label for="quoteEmail">Email address <span>Optional</span></label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254"><small class="quote-contact-hint">Provide an email address or phone number.</small></div>
+<div class="quote-field"><label for="quoteEmail">Email address <b>*</b></label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required></div>
 <div class="quote-field"><label for="quotePhone">Phone number <span>Optional</span></label><input id="quotePhone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" inputmode="tel" maxlength="25"></div>
 <div class="quote-field"><label for="activeTrucks">Number of trucks <b>*</b></label><select id="activeTrucks" name="activeTrucks" required><option value="">Select fleet size</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></div>
 <div class="quote-field quote-field-full"><label for="quoteService">Service required <b>*</b></label><select id="quoteService" name="service" required><option value="">Select the support you need</option><option>Dry Van Dispatch</option><option>Reefer Dispatch</option><option>Dedicated Dispatch Support</option><option>Complete Dispatch Support</option><option>Not sure — help me decide</option><option>Other</option></select></div>
@@ -69,17 +69,17 @@
     const digits = phoneValue.replace(/\D/g, "");
     phone.setCustomValidity("");
 
-    if (!emailValue && !phoneValue) {
-      phone.setCustomValidity("Please provide an email address or phone number so we can contact you.");
-    } else if (phoneValue && !/^[+0-9().\s-]+$/.test(phoneValue)) {
+    if (phoneValue && !/^[+0-9().\\s-]+$/.test(phoneValue)) {
       phone.setCustomValidity("Please enter a valid phone number using digits and standard phone symbols only.");
     } else if (phoneValue && (digits.length < 7 || digits.length > 15)) {
       phone.setCustomValidity("Your phone number must contain between 7 and 15 digits.");
     }
 
-    if (emailValue.length > 254) {
+    if (!emailValue) {
+      email.setCustomValidity("Please enter your email address.");
+    } else if (emailValue.length > 254) {
       email.setCustomValidity("Your email address cannot be longer than 254 characters.");
-    } else if (emailValue && !/^[A-Z0-9.!#$%&'*+\\/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(emailValue)) {
+    } else if (!/^[A-Z0-9.!#$%&'*+\\/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(emailValue)) {
       email.setCustomValidity("Enter a valid email address, such as name@gmail.com or name@company.com.");
     } else {
       email.setCustomValidity("");
