@@ -369,7 +369,7 @@
     transition: color .2s ease, gap .2s ease;
 }
 .services-pricing-link:hover {
-    color: #a65b5b;
+    color: #607991;
     gap: 13px;
 }
 .about-pricing { scroll-margin-top: 105px; }
@@ -418,7 +418,7 @@
     paint-order: stroke;
 }
 .services-route-visual .route-nodes circle:last-child {
-    fill: #A96868;
+    fill: #71899D;
     stroke: rgba(169, 104, 104, .17);
 }
 .services-route-visual .route-minor-nodes circle {
@@ -537,7 +537,7 @@
     stroke-width: 2.4;
 }
 .services-route-visual .route-nodes circle:last-child {
-    fill: #B85F65;
+    fill: #607991;
     stroke: rgba(184,95,101,.22);
 }
 /* Floating information cards removed; keep the route and tracking artwork clean. */
