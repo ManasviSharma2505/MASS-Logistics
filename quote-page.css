@@ -549,3 +549,18 @@ body:has(.quote-wizard-page) .contact-btn:hover {
     font-size: 11px;
     line-height: 1.5;
 }
+
+
+/* Phone field country-code layout */
+.quote-phone-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px;
+}
+.quote-phone-row select {
+    width: 100%;
+    min-width: 0;
+}
+@media (max-width: 480px) {
+    .quote-phone-row { grid-template-columns: 104px minmax(0, 1fr); gap: 8px; }
+}
