@@ -27,8 +27,8 @@
 </div>
 <div class="quote-fields-grid">
 <div class="quote-field"><label for="quoteName">Full name <b>*</b></label><input id="quoteName" name="name" autocomplete="name" placeholder="Your name" required></div>
-<div class="quote-field"><label for="quoteEmail">Email address <b>*</b></label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
-<div class="quote-field"><label for="quotePhone">Phone number <b>*</b></label><input id="quotePhone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required></div>
+<div class="quote-field"><label for="quoteEmail">Email address <span>Optional</span></label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com"><small class="quote-contact-hint">Provide an email address or phone number.</small></div>
+<div class="quote-field"><label for="quotePhone">Phone number <span>Optional</span></label><input id="quotePhone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number"></div>
 <div class="quote-field"><label for="activeTrucks">Number of trucks <b>*</b></label><select id="activeTrucks" name="activeTrucks" required><option value="">Select fleet size</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></div>
 <div class="quote-field quote-field-full"><label for="quoteService">Service required <b>*</b></label><select id="quoteService" name="service" required><option value="">Select the support you need</option><option>Dry Van Dispatch</option><option>Reefer Dispatch</option><option>Dedicated Dispatch Support</option><option>Complete Dispatch Support</option><option>Not sure — help me decide</option><option>Other</option></select></div>
 <div class="quote-field quote-field-full"><label for="quoteMessage">Anything else we should know? <span>Optional</span></label><textarea id="quoteMessage" name="message" rows="4" placeholder="Share any specific requirements or questions..."></textarea></div>
@@ -44,6 +44,10 @@
 const form = document.getElementById("quoteForm");
 form.addEventListener("submit", event => {
   event.preventDefault();
+  const email = document.getElementById("quoteEmail");
+  const phone = document.getElementById("quotePhone");
+  const hasContact = email.value.trim() || phone.value.trim();
+  email.setCustomValidity(hasContact ? "" : "Please enter an email address or phone number so we can contact you.");
   if (!form.reportValidity()) return;
   document.getElementById("quoteFormNote").textContent = "Your request has not been sent yet. Our enquiry system needs to be connected before this form can accept submissions.";
 });
