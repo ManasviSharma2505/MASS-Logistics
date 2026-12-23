@@ -1279,3 +1279,9 @@
         0 0 26px rgba(96,121,145,.11),
         0 0 2px rgba(185,28,28,.06);
 }
+
+
+/* About MASS: keep the highlighted headline phrase in dark navy. */
+.who-left h2 span {
+    color: #142D43 !important;
+}
