@@ -531,15 +531,15 @@
 /* Quote page corrections: remove decorative initial and restore the header CTA */
 .quote-overview-top { gap: 0; }
 body:has(.quote-wizard-page) .contact-btn {
-    background: #607991;
+    background: #142D43;
     color: #fff;
 }
 body:has(.quote-wizard-page) .contact-btn:hover {
-    background: #526B83;
+    background: #0F2233;
 }
 @media (max-width: 760px) {
     body:has(.quote-wizard-page) .nav-links .mobile-quote-link {
-        color: #607991;
+        color: #142D43;
     }
 }
 
