@@ -652,3 +652,10 @@
         padding-top: 30px;
     }
 }
+
+
+/* Join the process-flow and quote banner without a white separator */
+.pricing-quote-cta {
+    margin-top: -24px;
+    border-top: 0;
+}
