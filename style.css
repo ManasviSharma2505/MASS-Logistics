@@ -144,7 +144,7 @@ a {
 }
 
 .contact-btn:hover {
-    background: #1D4FC2;
+    background: #963F45;
     transform: translateY(-2px);
     box-shadow: 0 5px 14px rgba(20, 45, 67, 0.14);
 }
@@ -406,7 +406,7 @@ a {
         border-bottom: 1px solid var(--light-grey);
     }
     
-    .nav-links .mobile-quote-link { display: block; color: #2459D6; font-weight: 700; }
+    .nav-links .mobile-quote-link { display: block; color: #A94B52; font-weight: 700; }
 
     /* Hide desktop contact button */
 
@@ -5293,7 +5293,7 @@ a.solution-card:focus-visible .solution-arrow {
     padding: 13px 18px;
     border: 1px solid #2459D6;
     border-radius: 7px;
-    background: #2459D6;
+    background: #A94B52;
     color: #FFFFFF;
     font-size: 14px;
     font-weight: 700;
@@ -5305,8 +5305,8 @@ a.solution-card:focus-visible .solution-arrow {
 }
 .quote-cta-button:hover {
     transform: translateY(-2px);
-    background: #1D4FC2;
-    box-shadow: 0 7px 16px rgba(0,0,0,.15);
+    background: #963F45;
+    box-shadow: 0 7px 16px rgba(169,75,82,.22);
 }
 .quote-cta-button:hover span {
     transform: translate(3px,-3px);
