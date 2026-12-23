@@ -680,3 +680,13 @@
         padding-top: 42px;
     }
 }
+
+/* Section spacing: keep the process section's breathing room blue, then add a white break before Get a Quote. */
+.service-flow {
+    padding-bottom: 100px;
+    background-color: #E8EEF1;
+}
+.pricing-quote-cta {
+    margin-top: 0;
+    border-top: 24px solid #FFFFFF;
+}
