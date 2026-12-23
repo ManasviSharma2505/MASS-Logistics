@@ -124,7 +124,7 @@ a {
 
     padding: 14px 22px;
 
-    background: #607991;
+    background: #142D43;
     color: var(--white);
 
     font-size: 13px;
@@ -144,7 +144,7 @@ a {
 }
 
 .contact-btn:hover {
-    background: #526B83;
+    background: #0F2233;
     transform: translateY(-2px);
     box-shadow: 0 5px 14px rgba(20, 45, 67, 0.14);
 }
@@ -406,7 +406,7 @@ a {
         border-bottom: 1px solid var(--light-grey);
     }
     
-    .nav-links .mobile-quote-link { display: block; color: #607991; font-weight: 700; }
+    .nav-links .mobile-quote-link { display: block; color: #142D43; font-weight: 700; }
 
     /* Hide desktop contact button */
 
