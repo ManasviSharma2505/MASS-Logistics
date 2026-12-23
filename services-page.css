@@ -573,13 +573,13 @@
     align-items: center;
     gap: 24px;
     padding: 16px 22px;
-    background: #A94B52;
+    background: #142D43;
     color: #fff;
     font-size: 13px;
     font-weight: 700;
     transition: background .25s ease, transform .25s ease;
 }
-.pricing-quote-cta > a:hover { background: #963F45; transform: translateY(-2px); }
+.pricing-quote-cta > a:hover { background: #294A62; transform: translateY(-2px); }
 .pricing-quote-cta > a span { transition: transform .25s ease; }
 .pricing-quote-cta > a:hover span { transform: translate(3px,-3px); }
 @media (max-width: 700px) {
