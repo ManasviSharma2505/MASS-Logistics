@@ -28,7 +28,7 @@
 <div class="quote-fields-grid">
 <div class="quote-field"><label for="quoteName">Full name <b>*</b></label><input id="quoteName" name="name" type="text" autocomplete="name" placeholder="Your name" minlength="2" maxlength="80" required></div>
 <div class="quote-field"><label for="quoteEmail">Email address <b>*</b></label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required></div>
-<div class="quote-field"><label for="quotePhone">Phone number <span>Optional</span></label><input id="quotePhone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" inputmode="tel" maxlength="25"></div>
+<div class="quote-field"><label for="quotePhone">Phone number <span>Optional</span></label><div class="quote-phone-row"><select id="quotePhoneCode" name="phoneCountryCode" aria-label="Phone country code" autocomplete="tel-country-code"><option value="+1" selected>🇺🇸 +1</option><option value="+91">🇮🇳 +91</option><option value="+44">🇬🇧 +44</option><option value="+61">🇦🇺 +61</option><option value="+64">🇳🇿 +64</option><option value="+353">🇮🇪 +353</option><option value="+49">🇩🇪 +49</option><option value="+33">🇫🇷 +33</option><option value="+39">🇮🇹 +39</option><option value="+34">🇪🇸 +34</option><option value="+31">🇳🇱 +31</option><option value="+46">🇸🇪 +46</option><option value="+47">🇳🇴 +47</option><option value="+45">🇩🇰 +45</option><option value="+41">🇨🇭 +41</option><option value="+971">🇦🇪 +971</option><option value="+966">🇸🇦 +966</option><option value="+27">🇿🇦 +27</option><option value="+55">🇧🇷 +55</option><option value="+52">🇲🇽 +52</option><option value="+81">🇯🇵 +81</option><option value="+82">🇰🇷 +82</option><option value="+65">🇸🇬 +65</option><option value="+60">🇲🇾 +60</option><option value="+63">🇵🇭 +63</option><option value="+92">🇵🇰 +92</option><option value="+880">🇧🇩 +880</option><option value="+94">🇱🇰 +94</option></select><input id="quotePhone" name="phone" type="tel" autocomplete="tel-national" placeholder="Your phone number" inputmode="tel" maxlength="20"></div></div>
 <div class="quote-field"><label for="activeTrucks">Number of trucks <b>*</b></label><select id="activeTrucks" name="activeTrucks" required><option value="">Select fleet size</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></div>
 <div class="quote-field quote-field-full"><label for="quoteService">Service required <b>*</b></label><select id="quoteService" name="service" required><option value="">Select the support you need</option><option>Dry Van Dispatch</option><option>Reefer Dispatch</option><option>Dedicated Dispatch Support</option><option>Complete Dispatch Support</option><option>Not sure — help me decide</option><option>Other</option></select></div>
 <div class="quote-field quote-field-full"><label for="quoteMessage">Anything else we should know? <span>Optional</span></label><textarea id="quoteMessage" name="message" rows="4" maxlength="1000" placeholder="Share any specific requirements or questions..."></textarea></div>
@@ -44,7 +44,7 @@
   const form = document.getElementById("quoteForm");
   const name = document.getElementById("quoteName");
   const email = document.getElementById("quoteEmail");
-  const phone = document.getElementById("quotePhone");
+  const phone = document.getElementById("quotePhone");\n  const phoneCode = document.getElementById("quotePhoneCode");
   const message = document.getElementById("quoteMessage");
   const note = document.getElementById("quoteFormNote");
 
@@ -72,7 +72,7 @@
     if (phoneValue && !/^[+0-9().\\s-]+$/.test(phoneValue)) {
       phone.setCustomValidity("Please enter a valid phone number using digits and standard phone symbols only.");
     } else if (phoneValue && (digits.length < 7 || digits.length > 15)) {
-      phone.setCustomValidity("Your phone number must contain between 7 and 15 digits.");
+      phone.setCustomValidity("Your phone number must contain between 7 and 15 digits (country code is selected separately).");
     }
 
     if (!emailValue) {
