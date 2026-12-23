@@ -79,7 +79,7 @@
       email.setCustomValidity("Please enter your email address.");
     } else if (emailValue.length > 254) {
       email.setCustomValidity("Your email address cannot be longer than 254 characters.");
-    } else if (!/^[A-Z0-9.!#$%&'*+\\/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(emailValue)) {
+    } else if (!/^[A-Z0-9.!#$%&'*+?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(emailValue)) {
       email.setCustomValidity("Enter a valid email address, such as name@gmail.com or name@company.com.");
     } else {
       email.setCustomValidity("");
