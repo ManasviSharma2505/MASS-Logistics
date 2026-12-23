@@ -604,3 +604,27 @@
         radial-gradient(ellipse 58% 145% at 18% 52%, rgba(184, 95, 101, .14) 0%, rgba(184, 95, 101, .065) 38%, transparent 72%),
         #E9EDEF;
 }
+
+
+/* Tighten the transition from service 06 into the process-flow section */
+.service-detail-list .service-detail:last-child {
+    padding-bottom: 34px;
+    border-bottom: 0;
+}
+.service-detail-list {
+    padding-bottom: 24px;
+}
+.service-detail-list + .service-flow {
+    padding-top: 58px;
+}
+@media (max-width: 600px) {
+    .service-detail-list .service-detail:last-child {
+        padding-bottom: 28px;
+    }
+    .service-detail-list {
+        padding-bottom: 16px;
+    }
+    .service-detail-list + .service-flow {
+        padding-top: 44px;
+    }
+}
