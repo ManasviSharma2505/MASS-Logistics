@@ -588,3 +588,11 @@
 @media (prefers-reduced-motion: reduce) {
     .pricing-quote-cta > a, .pricing-quote-cta > a span { transition: none; }
 }
+
+
+/* Soft logo-red ambient glow — Services page quote CTA only */
+.pricing-quote-cta {
+    background:
+        radial-gradient(ellipse at 18% 52%, rgba(184, 95, 101, .075), transparent 48%),
+        #E9EDEF;
+}
