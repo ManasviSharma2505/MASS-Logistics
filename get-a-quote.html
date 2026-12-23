@@ -69,7 +69,7 @@
     const digits = phoneValue.replace(/\D/g, "");
     phone.setCustomValidity("");
 
-    if (phoneValue && !/^[+0-9().\\s-]+$/.test(phoneValue)) {
+    if (phoneValue && !/^[0-9().\s-]+$/.test(phoneValue)) {
       phone.setCustomValidity("Please enter a valid phone number using digits and standard phone symbols only.");
     } else if (phoneValue && (digits.length < 7 || digits.length > 15)) {
       phone.setCustomValidity("Your phone number must contain between 7 and 15 digits (country code is selected separately).");
