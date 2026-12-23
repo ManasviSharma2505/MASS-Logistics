@@ -66,20 +66,40 @@
   function validateContact() {
     const emailValue = email.value.trim();
     const phoneValue = phone.value.trim();
-    const digits = phoneValue.replace(/\D/g, "");
+    const digits = phoneValue.replace(/\\D/g, "");
+    const countryCode = phoneCode.value;
     phone.setCustomValidity("");
 
-    if (phoneValue && !/^[0-9().\s-]+$/.test(phoneValue)) {
-      phone.setCustomValidity("Please enter a valid phone number using digits and standard phone symbols only.");
-    } else if (phoneValue && (digits.length < 7 || digits.length > 15)) {
-      phone.setCustomValidity("Your phone number must contain between 7 and 15 digits (country code is selected separately).");
+    // National number lengths exclude the selected country calling code.
+    const exactLengths = {
+      "+1": 10, "+91": 10, "+44": 10, "+61": 9, "+64": 8,
+      "+353": 9, "+33": 9, "+34": 9, "+45": 8, "+41": 9,
+      "+971": 9, "+966": 9, "+27": 9, "+52": 10, "+65": 8,
+      "+63": 10, "+92": 10, "+880": 10, "+94": 9
+    };
+    const lengthRanges = {
+      "+49": [7, 11], "+39": [6, 11], "+31": [9, 9],
+      "+46": [7, 10], "+47": [8, 8], "+55": [10, 11],
+      "+81": [9, 10], "+82": [9, 10], "+60": [7, 10]
+    };
+
+    if (phoneValue && !/^[0-9().\\s-]+$/.test(phoneValue)) {
+      phone.setCustomValidity("Please enter digits only, with optional spaces, hyphens or parentheses.");
+    } else if (phoneValue && exactLengths[countryCode] && digits.length !== exactLengths[countryCode]) {
+      phone.setCustomValidity("For " + countryCode + ", enter exactly " + exactLengths[countryCode] + " digits after the country code.");
+    } else if (phoneValue && lengthRanges[countryCode] &&
+      (digits.length < lengthRanges[countryCode][0] || digits.length > lengthRanges[countryCode][1])) {
+      phone.setCustomValidity("For " + countryCode + ", enter between " + lengthRanges[countryCode][0] + " and " + lengthRanges[countryCode][1] + " digits after the country code.");
+    } else if (phoneValue && !exactLengths[countryCode] && !lengthRanges[countryCode] &&
+      (digits.length < 7 || digits.length > 15)) {
+      phone.setCustomValidity("Enter a phone number with 7 to 15 digits after the country code.");
     }
 
     if (!emailValue) {
       email.setCustomValidity("Please enter your email address.");
     } else if (emailValue.length > 254) {
       email.setCustomValidity("Your email address cannot be longer than 254 characters.");
-    } else if (!/^[A-Z0-9.!#$%&'*+?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(emailValue)) {
+    } else if (!/^[A-Z0-9.!#$%&'*+?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(emailValue)) {
       email.setCustomValidity("Enter a valid email address, such as name@gmail.com or name@company.com.");
     } else {
       email.setCustomValidity("");
@@ -88,7 +108,7 @@
 
   name.addEventListener("input", validateName);
   email.addEventListener("input", validateContact);
-  phone.addEventListener("input", validateContact);
+  phone.addEventListener("input", validateContact);\n  phoneCode.addEventListener("change", validateContact);
   message.addEventListener("input", () => {
     message.setCustomValidity(message.value.length > 1000 ? "Please keep your message within 1,000 characters." : "");
   });
