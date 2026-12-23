@@ -124,7 +124,7 @@ a {
 
     padding: 14px 22px;
 
-    background: #2459D6;
+    background: #607991;
     color: var(--white);
 
     font-size: 13px;
@@ -144,7 +144,7 @@ a {
 }
 
 .contact-btn:hover {
-    background: #1D4FC2;
+    background: #526B83;
     transform: translateY(-2px);
     box-shadow: 0 5px 14px rgba(20, 45, 67, 0.14);
 }
@@ -406,7 +406,7 @@ a {
         border-bottom: 1px solid var(--light-grey);
     }
     
-    .nav-links .mobile-quote-link { display: block; color: #2459D6; font-weight: 700; }
+    .nav-links .mobile-quote-link { display: block; color: #607991; font-weight: 700; }
 
     /* Hide desktop contact button */
 
@@ -4936,7 +4936,7 @@ button:focus-visible {
 }
 .term-link:hover,
 .term-link:focus-visible {
-    color: #a65b5b;
+    color: #607991;
     text-decoration-color: currentColor;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -5013,7 +5013,7 @@ a.solution-card:focus-visible .solution-arrow {
 }
 
 .why-number {
-    color: #8F5555;
+    color: #526B83;
     background: rgba(166, 91, 91, 0.09);
     border: 1px solid rgba(166, 91, 91, 0.10);
     padding: 7px 11px;
@@ -5291,9 +5291,9 @@ a.solution-card:focus-visible .solution-arrow {
     gap: 15px;
     min-width: 148px;
     padding: 13px 18px;
-    border: 1px solid #2459D6;
+    border: 1px solid #607991;
     border-radius: 7px;
-    background: #2459D6;
+    background: #607991;
     color: #FFFFFF;
     font-size: 14px;
     font-weight: 700;
@@ -5305,7 +5305,7 @@ a.solution-card:focus-visible .solution-arrow {
 }
 .quote-cta-button:hover {
     transform: translateY(-2px);
-    background: #1D4FC2;
+    background: #526B83;
     box-shadow: 0 7px 16px rgba(0,0,0,.15);
 }
 .quote-cta-button:hover span {
