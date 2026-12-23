@@ -628,3 +628,27 @@
         padding-top: 44px;
     }
 }
+
+
+/* Remove the remaining blank gap after service 06 */
+.service-detail-list .service-detail:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+.service-detail-list {
+    padding-bottom: 0;
+}
+.service-detail-list + .service-flow {
+    padding-top: 36px;
+}
+@media (max-width: 600px) {
+    .service-detail-list .service-detail:last-child {
+        padding-bottom: 0;
+    }
+    .service-detail-list {
+        padding-bottom: 0;
+    }
+    .service-detail-list + .service-flow {
+        padding-top: 30px;
+    }
+}
