@@ -51,7 +51,7 @@
       name.setCustomValidity("Your name must contain at least 2 characters.");
     } else if (value.length > 80) {
       name.setCustomValidity("Your name cannot be longer than 80 characters.");
-    } else if (!/^[\\p{L}\\p{M}][\\p{L}\\p{M}'’.-]*(?:[ ][\\p{L}\\p{M}'’.-]+)*$/u.test(value)) {
+    } else if (!/^[\p{L}\p{M}][\p{L}\p{M}'’.-]*(?:[ ][\p{L}\p{M}'’.-]+)*$/u.test(value)) {
       name.setCustomValidity("Please use letters, spaces, apostrophes, periods or hyphens only.");
     } else {
       name.setCustomValidity("");
@@ -92,7 +92,7 @@
       "",
       "==================================================",
       "MASS Dispatch | massdispatchindia@gmail.com"
-    ].join("\\n");
+    ].join("\n");
 
     note.textContent = "Your email app will open with your quote request ready. Please review the details and press Send to complete your enquiry.";
     window.location.href = "mailto:massdispatchindia@gmail.com?subject=" +
