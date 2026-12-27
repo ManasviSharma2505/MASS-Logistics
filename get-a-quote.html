@@ -115,7 +115,7 @@
       "Number of trucks: " + String(formData.get("activeTrucks") || "").trim(),
       "Services selected: " + formData.getAll("service").join(", "),
       "Additional information: " + String(formData.get("message") || "").trim()
-    ].join("\\n");
+    ].join("\n");
 
     note.textContent = "Your email app will open with your selected services and details ready. Please press Send in your email app to complete your enquiry.";
     window.location.href = "mailto:massdispatchindia@gmail.com?subject=" +
