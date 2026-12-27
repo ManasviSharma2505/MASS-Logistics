@@ -33,7 +33,7 @@
 <div class="quote-field quote-field-full"><label for="quoteMessage">Anything else we should know? <span>Optional</span></label><textarea id="quoteMessage" name="message" rows="4" maxlength="1000" placeholder="Share any specific requirements or questions..."></textarea></div>
 </div>
 <div class="quote-wizard-controls"><span class="quote-progress-caption">* Required fields</span><button type="submit" class="quote-continue-button" id="quoteSubmit">Send Quote Request <span>↗</span></button></div>
-<p class="quote-form-note" id="quoteFormNote" role="status">Submission is not connected yet. Your details will not be sent from this page.</p>
+<p class="quote-form-note" id="quoteFormNote" role="status">Your email app will open with your quote request ready to send.</p>
 </div>
 <aside class="quote-overview"><div class="quote-overview-top"><div><strong>MASS Dispatch</strong><small>Carrier Support</small></div></div><h2>Dispatch Support Overview</h2><p class="quote-overview-question">Why work with MASS Dispatch?</p><ul><li>Dedicated dispatch coordination</li><li>24/7 dispatch support</li><li>Dry Van &amp; Reefer operations</li><li>Support across the load journey</li></ul><div class="quote-overview-divider"></div><p class="quote-overview-foot">A clear picture of your operation helps us understand the support you need.</p><a href="services.html">Explore our services <span>↗</span></a></aside>
 </form></div></main>
@@ -86,7 +86,22 @@
     validateEmail();
     message.setCustomValidity(message.value.length > 1000 ? "Please keep your message within 1,000 characters." : "");
     if (!form.reportValidity()) return;
-    note.textContent = "Your request has not been sent yet. Our enquiry system needs to be connected before this form can accept submissions.";
+
+    const formData = new FormData(form);
+    const subject = "MASS Dispatch - Quote Request";
+    const body = [
+      "New quote request from the MASS Dispatch website",
+      "",
+      "Full name: " + String(formData.get("name") || "").trim(),
+      "Email address: " + String(formData.get("email") || "").trim(),
+      "Number of trucks: " + String(formData.get("activeTrucks") || "").trim(),
+      "Service required: " + String(formData.get("service") || "").trim(),
+      "Additional information: " + String(formData.get("message") || "").trim()
+    ].join("\\n");
+
+    note.textContent = "Your email app will open with your quote request ready to send. Please press Send in your email app to complete your enquiry.";
+    window.location.href = "mailto:massdispatchindia@gmail.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 })();
 </script></body></html>
