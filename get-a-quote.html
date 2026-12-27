@@ -88,26 +88,28 @@
     const formData = new FormData(form);
     const subject = "MASS Dispatch | New Quote Request";
     const body = [
-      "==================================================",
-      "             MASS DISPATCH | QUOTE REQUEST",
-      "==================================================",
+      "QUOTE REQUEST — MASS DISPATCH",
+      "----------------------------------------",
       "",
-      "Thank you for your interest in MASS Dispatch.",
-      "Here are the details submitted through the website:",
+      "Hello MASS Dispatch,",
       "",
-      "------------------ CONTACT DETAILS ------------------",
-      "FULL NAME       : " + String(formData.get("name") || "").trim(),
-      "BUSINESS NAME   : " + String(formData.get("business") || "").trim(),
+      "I would like to enquire about your dispatch services. Please find my details below:",
       "",
-      "------------------ FLEET REQUIREMENTS ----------------",
-      "NUMBER OF TRUCKS: " + String(formData.get("activeTrucks") || "").trim(),
-      "SERVICE REQUIRED: " + String(formData.get("service") || "").trim(),
+      "CONTACT DETAILS",
+      "Full Name: " + String(formData.get("name") || "").trim(),
+      "Business Name: " + String(formData.get("business") || "").trim(),
       "",
-      "---------------- ADDITIONAL INFORMATION -------------",
-      String(formData.get("message") || "").trim() || "None provided",
+      "FLEET & SERVICE REQUIREMENTS",
+      "Number of Trucks: " + String(formData.get("activeTrucks") || "").trim(),
+      "Service Required: " + String(formData.get("service") || "").trim(),
       "",
-      "==================================================",
-      "MASS Dispatch | massdispatchindia@gmail.com"
+      "ADDITIONAL INFORMATION",
+      String(formData.get("message") || "").trim() || "No additional information provided.",
+      "",
+      "I look forward to hearing from you.",
+      "",
+      "Regards,",
+      String(formData.get("name") || "").trim()
     ].join("\n");
 
     note.textContent = "Your email app will open with your quote request ready. Please review the details and press Send to complete your enquiry.";
