@@ -22,41 +22,25 @@
 <div class="quote-panel-heading">
 <p class="quote-panel-kicker">GET STARTED <span>— YOUR QUOTE REQUEST</span></p>
 <h1>Tell us what your operation needs.</h1>
-<p>Complete the details below and select the dispatch services you are interested in. Your selections will be added to an email addressed to MASS Dispatch.</p>
+<p>Just a few details to help us understand your requirements. Our team will get in touch to discuss the right dispatch support for your fleet.</p>
 </div>
 <div class="quote-fields-grid">
 <div class="quote-field"><label for="quoteName">Full name <b>*</b></label><input id="quoteName" name="name" type="text" autocomplete="name" placeholder="Your name" minlength="2" maxlength="80" required></div><div class="quote-field"><label for="quoteBusiness">Business name <span>Optional</span></label><input id="quoteBusiness" name="business" type="text" autocomplete="organization" placeholder="Your company name" maxlength="100"></div>
-<div class="quote-field"><label for="quoteEmail">Email address <b>*</b></label><input id="quoteEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required></div>
-
 <div class="quote-field"><label for="activeTrucks">Number of trucks <b>*</b></label><select id="activeTrucks" name="activeTrucks" required><option value="">Select fleet size</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></div>
-<fieldset class="quote-field quote-field-full" id="serviceOptions">
-<legend>Which services are you interested in? <b>*</b></legend>
-<p class="quote-section-intro">Select all that apply.</p>
-<div class="quote-service-options">
-<label class="quote-option"><input type="checkbox" name="service" value="Dry Van Dispatch" required><span class="quote-option-mark" aria-hidden="true"></span><span class="quote-option-copy"><strong>Dry Van Dispatch</strong><small>Dispatch support for dry van loads and operations.</small></span></label>
-<label class="quote-option"><input type="checkbox" name="service" value="Reefer Dispatch"><span class="quote-option-mark" aria-hidden="true"></span><span class="quote-option-copy"><strong>Reefer Dispatch</strong><small>Support for temperature-controlled freight.</small></span></label>
-<label class="quote-option"><input type="checkbox" name="service" value="Dedicated Dispatch Support"><span class="quote-option-mark" aria-hidden="true"></span><span class="quote-option-copy"><strong>Dedicated Dispatch Support</strong><small>Ongoing dispatch coordination for your fleet.</small></span></label>
-<label class="quote-option"><input type="checkbox" name="service" value="Complete Dispatch Support"><span class="quote-option-mark" aria-hidden="true"></span><span class="quote-option-copy"><strong>Complete Dispatch Support</strong><small>Support across the key stages of a load.</small></span></label>
-<label class="quote-option quote-option-wide"><input type="checkbox" name="service" value="Not sure — help me decide"><span class="quote-option-mark" aria-hidden="true"></span><span class="quote-option-copy"><strong>Not sure — help me decide</strong><small>We can discuss your operation and the support that may fit.</small></span></label>
-<label class="quote-option quote-option-wide"><input type="checkbox" name="service" value="Other"><span class="quote-option-mark" aria-hidden="true"></span><span class="quote-option-copy"><strong>Other</strong><small>Tell us more in the additional information field.</small></span></label>
-</div></fieldset>
+<div class="quote-field quote-field-full"><label for="quoteService">Service required <b>*</b></label><select id="quoteService" name="service" required><option value="">Select the support you need</option><option>Dry Van Dispatch</option><option>Reefer Dispatch</option><option>Dedicated Dispatch Support</option><option>Complete Dispatch Support</option><option>Not sure — help me decide</option><option>Other</option></select></div>
 <div class="quote-field quote-field-full"><label for="quoteMessage">Anything else we should know? <span>Optional</span></label><textarea id="quoteMessage" name="message" rows="4" maxlength="1000" placeholder="Share any specific requirements or questions..."></textarea></div>
 </div>
 <div class="quote-wizard-controls"><span class="quote-progress-caption">* Required fields</span><button type="submit" class="quote-continue-button" id="quoteSubmit">Send Quote Request <span>↗</span></button></div>
 <p class="quote-form-note" id="quoteFormNote" role="status">Your email app will open with your quote request ready to send.</p>
 </div>
-<aside class="quote-overview"><div class="quote-overview-top"><div><strong>MASS Dispatch</strong><small>Carrier Support</small></div></div><h2>Dispatch Support Overview</h2><p class="quote-overview-question">Why work with MASS Dispatch?</p><ul><li>Dedicated dispatch coordination</li><li>24/7 dispatch support</li><li>Dry Van &amp; Reefer operations</li><li>Support across the load journey</li></ul><div class="quote-overview-divider"></div><p class="quote-overview-foot">Your selected options will be included in a ready-made email. You can review it before sending.</p><a href="services.html">Explore our services <span>↗</span></a></aside>
+<aside class="quote-overview"><div class="quote-overview-top"><div><strong>MASS Dispatch</strong><small>Carrier Support</small></div></div><h2>Dispatch Support Overview</h2><p class="quote-overview-question">Why work with MASS Dispatch?</p><ul><li>Dedicated dispatch coordination</li><li>24/7 dispatch support</li><li>Dry Van &amp; Reefer operations</li><li>Support across the load journey</li></ul><div class="quote-overview-divider"></div><p class="quote-overview-foot">Share a little about your fleet and requirements. We’ll use these details to understand how MASS Dispatch can support your operation.</p><a href="services.html">Explore our services <span>↗</span></a></aside>
 </form></div></main>
 <footer class="quote-footer"><p>© 2026 MASS Dispatch. All rights reserved.</p><a class="site-email-link" href="mailto:massdispatchindia@gmail.com">massdispatchindia@gmail.com</a><a href="#top">Back to top ↑</a></footer>
 <script src="script.js"></script><script>
 (() => {
   const form = document.getElementById("quoteForm");
   const name = document.getElementById("quoteName");
-  const email = document.getElementById("quoteEmail");
   const message = document.getElementById("quoteMessage");
-  const business = document.getElementById("quoteBusiness");
-  const serviceInputs = Array.from(form.querySelectorAll('input[name="service"]'));
-  const firstService = serviceInputs[0];
   const note = document.getElementById("quoteFormNote");
 
   function validateName() {
@@ -67,31 +51,14 @@
       name.setCustomValidity("Your name must contain at least 2 characters.");
     } else if (value.length > 80) {
       name.setCustomValidity("Your name cannot be longer than 80 characters.");
-    } else if (!/^[\p{L}\p{M}][\p{L}\p{M}'’.-]*(?:[ ][\p{L}\p{M}'’.-]+)*$/u.test(value)) {
+    } else if (!/^[\\p{L}\\p{M}][\\p{L}\\p{M}'’.-]*(?:[ ][\\p{L}\\p{M}'’.-]+)*$/u.test(value)) {
       name.setCustomValidity("Please use letters, spaces, apostrophes, periods or hyphens only.");
     } else {
       name.setCustomValidity("");
     }
   }
 
-  function validateEmail() {
-    const emailValue = email.value.trim();
-    if (!emailValue) {
-      email.setCustomValidity("Please enter your email address.");
-    } else if (emailValue.length > 254) {
-      email.setCustomValidity("Your email address cannot be longer than 254 characters.");
-    } else if (!/^[A-Z0-9.!#$%&'*+?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(emailValue)) {
-      email.setCustomValidity("Enter a valid email address, such as name@gmail.com or name@company.com.");
-    } else {
-      email.setCustomValidity("");
-    }
-  }
-
   name.addEventListener("input", validateName);
-  serviceInputs.forEach(input => input.addEventListener("change", () => {
-    firstService.setCustomValidity(serviceInputs.some(option => option.checked) ? "" : "Please select at least one service.");
-  }));
-  email.addEventListener("input", validateEmail);
   message.addEventListener("input", () => {
     message.setCustomValidity(message.value.length > 1000 ? "Please keep your message within 1,000 characters." : "");
   });
@@ -99,25 +66,35 @@
   form.addEventListener("submit", event => {
     event.preventDefault();
     validateName();
-    validateEmail();
     message.setCustomValidity(message.value.length > 1000 ? "Please keep your message within 1,000 characters." : "");
-    firstService.setCustomValidity(serviceInputs.some(option => option.checked) ? "" : "Please select at least one service.");
     if (!form.reportValidity()) return;
 
     const formData = new FormData(form);
-    const subject = "MASS Dispatch - Quote Request";
+    const subject = "MASS Dispatch | New Quote Request";
     const body = [
-      "New quote request from the MASS Dispatch website",
+      "==================================================",
+      "             MASS DISPATCH | QUOTE REQUEST",
+      "==================================================",
       "",
-      "Full name: " + String(formData.get("name") || "").trim(),
-      "Business name: " + String(formData.get("business") || "").trim(),
-      "Email address: " + String(formData.get("email") || "").trim(),
-      "Number of trucks: " + String(formData.get("activeTrucks") || "").trim(),
-      "Services selected: " + formData.getAll("service").join(", "),
-      "Additional information: " + String(formData.get("message") || "").trim()
-    ].join("\n");
+      "Thank you for your interest in MASS Dispatch.",
+      "Here are the details submitted through the website:",
+      "",
+      "------------------ CONTACT DETAILS ------------------",
+      "FULL NAME       : " + String(formData.get("name") || "").trim(),
+      "BUSINESS NAME   : " + (String(formData.get("business") || "").trim() || "Not provided"),
+      "",
+      "------------------ FLEET REQUIREMENTS ----------------",
+      "NUMBER OF TRUCKS: " + String(formData.get("activeTrucks") || "").trim(),
+      "SERVICE REQUIRED: " + String(formData.get("service") || "").trim(),
+      "",
+      "---------------- ADDITIONAL INFORMATION -------------",
+      String(formData.get("message") || "").trim() || "None provided",
+      "",
+      "==================================================",
+      "MASS Dispatch | massdispatchindia@gmail.com"
+    ].join("\\n");
 
-    note.textContent = "Your email app will open with your selected services and details ready. Please press Send in your email app to complete your enquiry.";
+    note.textContent = "Your email app will open with your quote request ready. Please review the details and press Send to complete your enquiry.";
     window.location.href = "mailto:massdispatchindia@gmail.com?subject=" +
       encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
