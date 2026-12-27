@@ -86,30 +86,38 @@
     if (!form.reportValidity()) return;
 
     const formData = new FormData(form);
-    const subject = "MASS Dispatch | New Quote Request";
+    const fullName = String(formData.get("name") || "").trim();
+    const businessName = String(formData.get("business") || "").trim();
+    const additionalInfo = String(formData.get("message") || "").trim();
+    const subject = "Dispatch Service Enquiry | " + businessName;
     const body = [
-      "QUOTE REQUEST — MASS DISPATCH",
+      "DISPATCH SERVICE ENQUIRY",
+      "========================================",
+      "",
+      "Hello MASS Dispatch Team,",
+      "",
+      "I am reaching out to enquire about your dispatch services. Please find my business and fleet details below.",
+      "",
+      "BUSINESS & CONTACT DETAILS",
       "----------------------------------------",
-      "",
-      "Hello MASS Dispatch,",
-      "",
-      "I would like to enquire about your dispatch services. Please find my details below:",
-      "",
-      "CONTACT DETAILS",
-      "Full Name: " + String(formData.get("name") || "").trim(),
-      "Business Name: " + String(formData.get("business") || "").trim(),
+      "Full Name       : " + fullName,
+      "Business Name   : " + businessName,
       "",
       "FLEET & SERVICE REQUIREMENTS",
+      "----------------------------------------",
       "Number of Trucks: " + String(formData.get("activeTrucks") || "").trim(),
       "Service Required: " + String(formData.get("service") || "").trim(),
       "",
       "ADDITIONAL INFORMATION",
-      String(formData.get("message") || "").trim() || "No additional information provided.",
+      "----------------------------------------",
+      additionalInfo || "No additional information provided.",
+      "",
+      "I would appreciate the opportunity to discuss my requirements and learn more about how MASS Dispatch can support my operations.",
       "",
       "I look forward to hearing from you.",
       "",
-      "Regards,",
-      String(formData.get("name") || "").trim()
+      "Best regards,",
+      fullName
     ].join("\n");
 
     note.textContent = "Your email app will open with your quote request ready. Please review the details and press Send to complete your enquiry.";
