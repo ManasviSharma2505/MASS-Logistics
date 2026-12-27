@@ -25,7 +25,7 @@
 <p>Just a few details to help us understand your requirements. Our team will get in touch to discuss the right dispatch support for your fleet.</p>
 </div>
 <div class="quote-fields-grid">
-<div class="quote-field"><label for="quoteName">Full name <b>*</b></label><input id="quoteName" name="name" type="text" autocomplete="name" placeholder="Your name" minlength="2" maxlength="80" required></div><div class="quote-field"><label for="quoteBusiness">Business name <span>Optional</span></label><input id="quoteBusiness" name="business" type="text" autocomplete="organization" placeholder="Your company name" maxlength="100"></div>
+<div class="quote-field"><label for="quoteName">Full name <b>*</b></label><input id="quoteName" name="name" type="text" autocomplete="name" placeholder="Your name" minlength="2" maxlength="80" required></div><div class="quote-field"><label for="quoteBusiness">Business name <b>*</b></label><input id="quoteBusiness" name="business" type="text" autocomplete="organization" placeholder="Your company name" minlength="2" maxlength="100" required></div>
 <div class="quote-field"><label for="activeTrucks">Number of trucks <b>*</b></label><select id="activeTrucks" name="activeTrucks" required><option value="">Select fleet size</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></div>
 <div class="quote-field quote-field-full"><label for="quoteService">Service required <b>*</b></label><select id="quoteService" name="service" required><option value="">Select the support you need</option><option>Dry Van Dispatch</option><option>Reefer Dispatch</option><option>Dedicated Dispatch Support</option><option>Complete Dispatch Support</option><option>Not sure — help me decide</option><option>Other</option></select></div>
 <div class="quote-field quote-field-full"><label for="quoteMessage">Anything else we should know? <span>Optional</span></label><textarea id="quoteMessage" name="message" rows="4" maxlength="1000" placeholder="Share any specific requirements or questions..."></textarea></div>
@@ -58,6 +58,21 @@
     }
   }
 
+  const business = document.getElementById("quoteBusiness");
+  function validateBusiness() {
+    const value = business.value.trim();
+    if (!value) {
+      business.setCustomValidity("Please enter your business name.");
+    } else if (value.length < 2) {
+      business.setCustomValidity("Business name must contain at least 2 characters.");
+    } else if (value.length > 100) {
+      business.setCustomValidity("Business name cannot be longer than 100 characters.");
+    } else {
+      business.setCustomValidity("");
+    }
+  }
+
+  business.addEventListener("input", validateBusiness);
   name.addEventListener("input", validateName);
   message.addEventListener("input", () => {
     message.setCustomValidity(message.value.length > 1000 ? "Please keep your message within 1,000 characters." : "");
@@ -66,6 +81,7 @@
   form.addEventListener("submit", event => {
     event.preventDefault();
     validateName();
+    validateBusiness();
     message.setCustomValidity(message.value.length > 1000 ? "Please keep your message within 1,000 characters." : "");
     if (!form.reportValidity()) return;
 
@@ -81,7 +97,7 @@
       "",
       "------------------ CONTACT DETAILS ------------------",
       "FULL NAME       : " + String(formData.get("name") || "").trim(),
-      "BUSINESS NAME   : " + (String(formData.get("business") || "").trim() || "Not provided"),
+      "BUSINESS NAME   : " + String(formData.get("business") || "").trim(),
       "",
       "------------------ FLEET REQUIREMENTS ----------------",
       "NUMBER OF TRUCKS: " + String(formData.get("activeTrucks") || "").trim(),
